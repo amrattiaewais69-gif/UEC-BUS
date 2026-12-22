@@ -1,0 +1,16 @@
+# UTMS on-prem entrypoint (docker-compose.prod.yml).
+# Caddy terminates TLS (automatic Let's Encrypt) and forwards everything to
+# the frontend nginx, which serves the SPA and proxies /api to the backend.
+# ACME HTTP challenge needs port 80 reachable + DNS pointing here (ONPREM.md).
+{
+	admin off
+}
+
+bus.uec.edu.eg {
+	encode zstd gzip
+	log {
+		output stdout
+		format console
+	}
+	reverse_proxy frontend:80
+}

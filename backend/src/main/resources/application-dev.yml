@@ -1,0 +1,14 @@
+# Development profile: friendlier defaults + seed data.
+spring:
+  flyway:
+    enabled: true
+  jpa:
+    show-sql: false
+
+app:
+  dev-seed:
+    enabled: true
+
+logging:
+  level:
+    edu.uec.utms: DEBUG

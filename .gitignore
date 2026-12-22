@@ -1,0 +1,17 @@
+# ---- secrets: never commit ----
+backend/mail-local.bat
+backend/db-local.bat
+.env
+.env.*
+.env.prod
+*.log
+*.err
+
+# ---- local data ----
+backups/
+
+# ---- build outputs ----
+backend/target/
+frontend/dist/
+frontend/node_modules/
+backend/.flattened-pom.xml

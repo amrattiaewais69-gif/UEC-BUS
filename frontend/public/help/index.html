@@ -1,0 +1,92 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>دليل مستخدم نظام إدارة نقل الجامعة — UTMS User Guide · اختيار اللغة</title>
+<style>
+  @page { size: A4; margin: 13mm 11mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Tahoma, Arial, sans-serif; color:#1e2430; margin:0; background:#efeaf9; min-height:100vh; }
+  .sheet { max-width:940px; margin:34px auto; background:#fff; border-radius:18px; overflow:hidden; box-shadow:0 14px 44px rgba(46,37,85,.16); }
+  .cover { background:linear-gradient(125deg,#4e4099,#2e2555 70%); color:#fff; padding:34px 44px 30px; text-align:center; }
+  .cover img.logo { width:118px; background:#fff; border-radius:16px; padding:8px; }
+  .cover .eyebrow { color:#e6d9a8; font-size:.78rem; letter-spacing:.16em; font-weight:700; margin-top:14px; }
+  .cover h1 { margin:6px 0 2px; font-size:1.9rem; }
+  .cover .sub { color:#d3c8f2; margin:0; }
+  .goldline { width:110px; height:4px; background:linear-gradient(90deg,#d4af37,#f5e27a); border-radius:99px; margin:16px auto 0; }
+  .body { padding:34px 44px 40px; }
+  .cards { display:grid; grid-template-columns:1fr 1fr; gap:22px; }
+  @media (max-width:720px){ .cards{ grid-template-columns:1fr; } }
+  .langcard { border:2px solid #e6e1f5; border-radius:18px; padding:26px 24px; text-align:center; background:#fdfcff; transition:transform .15s, box-shadow .15s, border-color .15s; }
+  .langcard:hover { transform:translateY(-4px); box-shadow:0 16px 36px rgba(46,37,85,.14); border-color:#4e4099; }
+  .langcard .flag { font-size:2.2rem; }
+  .langcard h2 { margin:8px 0 2px; color:#2e2555; font-size:1.35rem; }
+  .langcard p { color:#5b6472; font-size:.92rem; margin:4px 0 14px; min-height:52px; }
+  .langcard ul { text-align:right; color:#556072; font-size:.85rem; margin:0 22px 18px; padding-right:16px; }
+  .langcard ul.ltr { text-align:left; margin:0 22px 18px; padding-left:16px; padding-right:0; }
+  .btn { display:inline-block; text-decoration:none; border-radius:999px; padding:11px 26px; font-weight:800; font-size:.95rem; margin:3px; }
+  .langcard .btn { display:block; width:100%; margin:8px 0; text-align:center; }
+  .btn-primary { background:linear-gradient(90deg,#4e4099,#2e2555); color:#fff; }
+  .btn-gold { background:linear-gradient(90deg,#d4af37,#f5e27a); color:#2e2555; }
+  .foot { text-align:center; padding:22px; color:#a5abc0; font-size:.8rem; }
+  .foot img { width:140px; opacity:.85; }
+  .back-row { text-align:center; margin-top:26px; }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <div class="cover">
+    <img class="logo" src="img/uec-logo.png" alt="جامعة شرق العاصمة">
+    <div class="eyebrow">UNIVERSITY OF EAST CAPITAL</div>
+    <h1>دليل مستخدم نظام إدارة نقل الجامعة · UTMS User Guide</h1>
+    <p class="sub">يُرجى اختيار لغة العرض للمتابعة · Please select your preferred language</p>
+    <div class="goldline"></div>
+  </div>
+
+  <div class="body">
+    <div class="cards">
+      <div class="langcard">
+        <div class="flag">🇪🇬</div>
+        <h2>العربية</h2>
+        <p>الدليل الرسمي الكامل باللغة العربية: شرح موثق لإعداد البيانات وتشغيل خدمات النقل بحسب كل دور وظيفي، مع لقطات من واجهة النظام بالعربية.</p>
+        <ul>
+          <li>مسار مستقل لكل دور: مدخل بيانات، طالب، موظف، محاسبة، سائق، إدارة</li>
+          <li>32 لقطة حقيقية من واجهة النظام بالعربية</li>
+          <li>نسخة جاهزة للطباعة بمقاس A4 بهوية الجامعة</li>
+        </ul>
+        <a class="btn btn-primary" href="bus-guide-ar.html">فتح الدليل بالعربية</a>
+        <a class="btn btn-gold" href="bus-guide-ar.html" onclick="return openAndPrint('bus-guide-ar.html')">🖨️ فتح وطباعة (PDF)</a>
+      </div>
+
+      <div class="langcard" dir="ltr">
+        <div class="flag">🇬🇧</div>
+        <h2>English</h2>
+        <p>The complete official guide in English: documented procedures for data setup and transport operations by role, with screenshots from the English interface.</p>
+        <ul class="ltr">
+          <li>An independent track per role: data entry, student, employee, accounting, driver, administration</li>
+          <li>32 real screenshots from the English interface</li>
+          <li>Print-ready A4 edition in the University identity</li>
+        </ul>
+        <a class="btn btn-primary" href="bus-guide-en.html">Open the English Guide</a>
+        <a class="btn btn-gold" href="bus-guide-en.html" onclick="return openAndPrint('bus-guide-en.html')">🖨️ Open &amp; Print (PDF)</a>
+      </div>
+    </div>
+
+    <div class="back-row">
+      <a class="btn btn-primary" href="/">العودة إلى النظام · Back to the System</a>
+    </div>
+  </div>
+
+  <div class="foot">
+    <img src="img/uec-footer-logo.webp" alt="جامعة شرق العاصمة"><br>
+    جامعة شرق العاصمة · نظام إدارة نقل الجامعة (UTMS) · دليل المستخدم — الإصدار 3.0
+  </div>
+</div>
+<script>
+  function openAndPrint(url) {
+    window.open(url, '_blank', 'noopener');
+    return false;
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>دليل مستخدم نظام إدارة نقل الجامعة — جامعة شرق العاصمة</title>
+<style>
+  @page { size: A4; margin: 13mm 11mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Tahoma, Arial, sans-serif; color:#1e2430; margin:0; background:#efeaf9; font-size:14px; line-height:1.85; }
+  .sheet { max-width:1000px; margin:26px auto; background:#fff; border-radius:18px; overflow:hidden; box-shadow:0 14px 44px rgba(46,37,85,.16); }
+  .cover { background:linear-gradient(125deg,#4e4099,#2e2555 70%); color:#fff; padding:30px 44px 34px; text-align:center; }
+  .cover img.logo { width:128px; height:auto; background:#fff; border-radius:16px; padding:8px; }
+  .cover .eyebrow { color:#e6d9a8; font-size:.8rem; letter-spacing:.16em; font-weight:700; margin-top:14px; }
+  .cover h1 { margin:6px 0 2px; font-size:2.1rem; }
+  .cover .sub { color:#d3c8f2; margin:0; font-size:1.02rem; }
+  .cover .goldline { width:110px; height:4px; background:linear-gradient(90deg,#d4af37,#f5e27a); border-radius:99px; margin:18px auto 0; }
+  .meta { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:16px; }
+  .meta span { background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.25); border-radius:99px; padding:4px 14px; font-size:.78rem; }
+  .body { padding:8px 44px 44px; }
+  h2.section { background:#f3f0fc; border-right:6px solid #4e4099; border-radius:10px; padding:11px 18px; font-size:1.28rem; color:#2e2555; margin:38px 0 8px; page-break-after:avoid; }
+  h2.section .tag { float:left; background:#4e4099; color:#fff; font-size:.68rem; border-radius:99px; padding:3px 12px; margin-top:5px; }
+  h2.track { background:linear-gradient(125deg,#4e4099,#2e2555); color:#fff; border:none; }
+  h2.track .tag { background:linear-gradient(90deg,#d4af37,#f5e27a); color:#2e2555; }
+  h3 { color:#4e4099; font-size:1.05rem; margin:22px 0 4px; page-break-after:avoid; }
+  p, li { font-size:.96rem; }
+  .lead { color:#556072; }
+  .steps { background:#fdfcff; border:1px solid #e6e1f5; border-radius:12px; padding:14px 18px 8px; margin:10px 0 16px; }
+  .steps ol { counter-reset:step; list-style:none; padding:0; margin:0; }
+  .steps li { counter-increment:step; padding-right:36px; position:relative; min-height:27px; margin-bottom:6px; }
+  .steps li::before { content:counter(step); position:absolute; right:0; top:2px; width:25px; height:25px; border-radius:50%; background:#4e4099; color:#fff; font-size:.8rem; font-weight:800; display:flex; align-items:center; justify-content:center; }
+  .warn,.danger,.ok,.note { border-radius:12px; padding:12px 16px; margin:12px 0; page-break-inside:avoid; }
+  .warn { background:#fff8e6; border:1.5px solid #e8c96a; } .warn b.t{ color:#8a6d14; }
+  .danger { background:#fef2f2; border:1.5px solid #f0b4b4; } .danger b.t{ color:#b91c1c; }
+  .ok { background:#eefaf3; border:1.5px solid #a9dfc4; } .ok b.t{ color:#067647; }
+  .note { background:#f3f0fc; border:1.5px solid #cfc3f0; } .note b.t{ color:#2e2555; }
+  table { width:100%; border-collapse:collapse; margin:10px 0 16px; font-size:.9rem; }
+  th { background:#4e4099; color:#fff; padding:9px 12px; text-align:right; font-size:.82rem; }
+  td { border-bottom:1px solid #eee9fa; padding:9px 12px; vertical-align:top; }
+  tr:nth-child(even) td { background:#fbfaff; }
+  .req { color:#c62828; font-weight:800; }
+  figure { margin:14px 0 20px; page-break-inside:avoid; }
+  figure img { width:100%; border:1px solid #e0d8f5; border-radius:12px; box-shadow:0 6px 20px rgba(46,37,85,.08); }
+  figcaption { font-size:.82rem; color:#6b7385; text-align:center; margin-top:7px; }
+  .kbd { background:#efeafc; border:1px solid #d8cdf5; border-radius:6px; padding:0 7px; font-weight:700; color:#2e2555; font-size:.85em; }
+  .toc { background:#f8f6fe; border-radius:12px; padding:18px 24px; margin-top:24px; }
+  .toc a { color:#4e4099; text-decoration:none; font-weight:600; }
+  .toc li { margin-bottom:7px; }
+  .check li { list-style:none; } .check { padding-right:6px; }
+  .check li::before { content:"☐ "; color:#4e4099; font-weight:800; }
+  .rolecards { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:14px 0 6px; }
+  @media (max-width:760px){ .rolecards{ grid-template-columns:1fr 1fr; } }
+  .rolecard { display:block; text-decoration:none; border:2px solid #e6e1f5; border-radius:16px; padding:16px 14px; text-align:center; background:#fdfcff; color:#2e2555; }
+  .rolecard:hover { border-color:#4e4099; background:#f3f0fc; }
+  .rolecard .ric { font-size:1.9rem; display:block; margin-bottom:4px; }
+  .rolecard b { display:block; font-size:1.02rem; }
+  .rolecard span { display:block; color:#6b7385; font-size:.8rem; line-height:1.6; margin-top:3px; }
+  .flow { display:flex; flex-wrap:wrap; align-items:center; gap:6px; background:#f3f0fc; border:1.5px solid #cfc3f0; border-radius:12px; padding:12px 14px; margin:12px 0 16px; }
+  .flow .fstep { background:#4e4099; color:#fff; border-radius:999px; padding:4px 13px; font-size:.83rem; font-weight:700; }
+  .flow .fstep.gold { background:linear-gradient(90deg,#d4af37,#f5e27a); color:#2e2555; }
+  .flow .farrow { color:#4e4099; font-weight:900; }
+  .flow .flabel { width:100%; font-size:.78rem; font-weight:800; color:#2e2555; margin-bottom:2px; }
+  .foot { text-align:center; color:#8a93a6; font-size:.8rem; padding:0 44px 32px; }
+  .foot img { width:150px; opacity:.85; margin-bottom:8px; }
+  .print-fab { position:fixed; bottom:18px; left:18px; z-index:50; display:inline-flex; align-items:center; gap:8px; background:#4e4099; color:#fff; border:none; border-radius:999px; padding:12px 20px; font-size:.9rem; font-weight:800; cursor:pointer; box-shadow:0 10px 26px rgba(46,37,85,.35); font-family:inherit; }
+  .print-fab:hover { background:#2e2555; }
+  .back-fab { position:fixed; top:18px; left:18px; z-index:50; display:inline-flex; align-items:center; gap:8px; background:#fff; color:#4e4099; border:1.5px solid #4e4099; border-radius:999px; padding:10px 18px; font-size:.88rem; font-weight:800; cursor:pointer; box-shadow:0 8px 22px rgba(46,37,85,.18); text-decoration:none; font-family:inherit; }
+  .back-fab:hover { background:#f3f0fc; }
+  .lang-switch { position:fixed; top:18px; right:18px; z-index:50; background:#fff; border:1.5px solid #cfc3f0; border-radius:999px; padding:8px 16px; font-size:.85rem; font-weight:800; box-shadow:0 8px 22px rgba(46,37,85,.15); }
+  .lang-switch a { color:#4e4099; text-decoration:none; padding:2px 6px; border-radius:999px; }
+  .lang-switch a.active { background:#4e4099; color:#fff; }
+  @media print {
+    body{background:#fff; font-size:12px; line-height:1.6;}
+    .sheet{box-shadow:none;margin:0;border-radius:0;max-width:none;}
+    .body{padding:4px 0 0;}
+    .print-fab,.back-fab,.lang-switch{ display:none !important; }
+    h2.section{ margin:16px 0 4px; font-size:1.1rem; padding:8px 12px; }
+    h3{ margin:12px 0 2px; }
+    figure{ margin:8px 0 12px; }
+    figure img{ width:80%; display:block; margin:0 auto; }
+    .cover{ padding:18px 20px 20px; }
+    .cover img.logo{ width:84px; }
+    .cover h1{ font-size:1.6rem; }
+    .rolecard{ page-break-inside:avoid; }
+  }
+</style>
+</head>
+<body>
+<a class="lang-switch" href="bus-guide-en.html" title="English version">العربية | <b>English</b></a>
+<a class="back-fab" href="/" title="العودة إلى النظام">🏠 &nbsp;العودة إلى النظام</a>
+<button class="print-fab" onclick="window.print()" title="طباعة أو حفظ بصيغة PDF">🖨️ طباعة / حفظ PDF</button>
+<div class="sheet">
+
+  <div class="cover">
+    <img class="logo" src="img-ar/uec-logo.png" alt="جامعة شرق العاصمة">
+    <div class="eyebrow">UNIVERSITY OF EAST CAPITAL</div>
+    <h1>دليل مستخدم نظام إدارة نقل الجامعة</h1>
+    <p class="sub">University Transportation Management System (UTMS)</p>
+    <p style="color:#e9e2fb;margin:10px 0 0">دليل عملي بحسب دور المستخدم — يبدأ كل قارئ من مساره الخاص</p>
+    <div class="goldline"></div>
+    <div class="meta"><span>الإصدار 3.0</span><span>ديسمبر 2026</span><span>UEC Transport</span><span>بيئة التشغيل: الإنتاج</span></div>
+    <div style="margin-top:18px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+      <a href="/" style="display:inline-block;background:#fff;color:#2e2555;border:1.5px solid #d4af37;border-radius:999px;padding:11px 26px;font-size:.95rem;font-weight:800;text-decoration:none">🏠 العودة إلى النظام</a>
+      <button onclick="window.print()" style="background:linear-gradient(90deg,#d4af37,#f5e27a);color:#2e2555;border:none;border-radius:999px;padding:11px 26px;font-size:.95rem;font-weight:800;cursor:pointer;font-family:inherit">🖨️ طباعة / حفظ PDF</button>
+    </div>
+  </div>
+
+  <div class="body">
+
+    <h3 style="margin-top:18px">بيانات الوثيقة</h3>
+    <table>
+      <tr><th style="width:28%">البند</th><th>التفاصيل</th></tr>
+      <tr><td>عنوان النظام</td><td>نظام إدارة نقل جامعة شرق العاصمة (UEC Transport — UTMS)</td></tr>
+      <tr><td>الجهة المالكة</td><td>جامعة شرق العاصمة — إدارة النقل</td></tr>
+      <tr><td>المستخدمون المستهدفون</td><td>مدخلو البيانات وإدارة النقل، الطلاب، الموظفون، المحاسبة، السائقون ومشرفو الحافلات، إدارة النظام</td></tr>
+      <tr><td>بيئة التشغيل</td><td>نظام إلكتروني متاح عبر الإنترنت بالرابط الرسمي المعلن من الجامعة (النطاق المستهدف للإطلاق: <span class="kbd" dir="ltr">bus.uec.edu.eg</span>)</td></tr>
+      <tr><td>تنظيم الدليل</td><td>جزء مشترك مختصر لجميع المستخدمين، يليه مسار مستقل لكل دور: مدخل البيانات، الطالب، الموظف، المحاسبة، السائق/المشرف، الإدارة</td></tr>
+      <tr><td>إصدار الوثيقة</td><td>الإصدار 3.0 — ديسمبر 2026</td></tr>
+    </table>
+
+    <h3>اختر مسارك</h3>
+    <p class="lead">يُنظَّم هذا الدليل بحسب دور المستخدم، بحيث يجد كل قارئ الإجراءات الخاصة به في موضع واحد متسلسل، دون حاجة إلى قراءة الدليل بأكمله. ويُرجى اختيار المسار المناسب:</p>
+    <div class="rolecards">
+      <a class="rolecard" href="#track-data"><span class="ric">⌨️</span><b>مدخل البيانات / إدارة النقل</b><span>إعداد الكليات والسائقين والحافلات والمسارات والفترات والرسوم والطلاب والحسابات — بالترتيب الإلزامي</span></a>
+      <a class="rolecard" href="#track-student"><span class="ric">🎓</span><b>الطالب</b><span>إنشاء الحساب ← الطلب ← السداد ← المقعد ← رمز QR ← الصعود وتتبع الحافلة</span></a>
+      <a class="rolecard" href="#track-employee"><span class="ric">🧑‍💼</span><b>الموظف</b><span>التحقق من الأهلية ← الصعود اليومي عبر المشرف ← الإشعارات</span></a>
+      <a class="rolecard" href="#track-accounting"><span class="ric">💳</span><b>المحاسبة</b><span>مطابقة الرسوم ← تأكيد السداد أو رفضه ← أثر التأكيد على الاشتراك</span></a>
+      <a class="rolecard" href="#track-driver"><span class="ric">🚌</span><b>السائق / مشرف الحافلات</b><span>فتح الرحلة ← مشاركة الموقع ← مسح الرموز ← إصعاد الموظفين ← الإغلاق</span></a>
+      <a class="rolecard" href="#track-admin"><span class="ric">🛠️</span><b>الإدارة</b><span>المستخدمون والأدوار ← سجل التدقيق ← إعدادات النظام</span></a>
+    </div>
+
+    <div class="toc">
+      <h3 style="margin-top:0">محتويات الدليل</h3>
+      <ol>
+        <li><a href="#intro">مقدمة: أهداف النظام ونطاق الاستخدام</a></li>
+        <li><a href="#common">الجزء المشترك: الوصول والأدوار وتسجيل الدخول والتنقل</a></li>
+        <li><a href="#track-data">الجزء الأول — مسار مدخل البيانات: إعداد البيانات بالترتيب المعتمد</a></li>
+        <li><a href="#track-student">الجزء الثاني — مسار الطالب: من إنشاء الحساب إلى الصعود إلى الحافلة</a></li>
+        <li><a href="#track-employee">الجزء الثالث — مسار الموظف: الأهلية والصعود اليومي</a></li>
+        <li><a href="#track-accounting">الجزء الرابع — مسار المحاسبة: مراجعة السداد وتأكيده</a></li>
+        <li><a href="#track-driver">الجزء الخامس — مسار السائق والمشرف: تشغيل الرحلة ومسح الصعود</a></li>
+        <li><a href="#track-admin">الجزء السادس — مسار الإدارة: المستخدمون والتدقيق والإعدادات</a></li>
+        <li><a href="#rules">قواعد الاستخدام الملزمة لجميع الأدوار</a></li>
+        <li><a href="#trouble">معالجة المشكلات الشائعة</a></li>
+        <li><a href="#checklist">قائمة التحقق قبل بدء التشغيل الرسمي</a></li>
+        <li><a href="#appendix">ملحق: مصطلحات معتمدة والدعم الفني</a></li>
+      </ol>
+    </div>
+
+    <!-- مقدمة -->
+    <h2 class="section" id="intro">مقدمة <span class="tag">أهداف النظام</span></h2>
+    <p>يُعدُّ نظام إدارة نقل الجامعة منصة إلكترونية متكاملة لإدارة خدمات النقل الجامعي، بدءًا من إعداد البيانات الأساسية، مرورًا بطلبات اشتراك الطلاب ومراجعتها وتأكيد سداد رسومها، ووصولًا إلى تخصيص المقاعد وإصدار رمز الصعود (QR) وتشغيل الرحلات اليومية وتتبع الحافلات لحظيًا. وتظهر أسماء الشاشات والخيارات بين علامتي تنصيص (« ») مطابقةً لما يظهر في واجهة النظام.</p>
+    <ul>
+      <li>توحيد إجراءات طلب الاشتراك ومراجعته وتوثيقها إلكترونيًا.</li>
+      <li>ضمان مطابقة المبالغ المحصّلة للرسوم الرسمية المعتمدة لكل مسار وفترة اشتراك.</li>
+      <li>إدارة سعة الحافلات والمقاعد بدقة، مع تنظيم قوائم الانتظار عند امتلاء المسارات.</li>
+      <li>التحقق من صحة الصعود إلى الحافلات إلكترونيًا ومنع التكرار أو الاحتيال.</li>
+      <li>توفير متابعة لحظية لمواقع الحافلات وتزويد الطلاب بمواعيد وصول تقديرية.</li>
+    </ul>
+    <div class="note"><b class="t">ملاحظة منهجية:</b> لا تتم أي عملية تشغيلية جوهرية خارج النظام؛ إذ تُسجَّل جميع الإجراءات (الطلبات، المدفوعات، تخصيص المقاعد، مسح الرموز، الرحلات) في سجل تدقيق قابل للمراجعة.</div>
+
+    <!-- مشترك -->
+    <h2 class="section track" id="common">الجزء المشترك لجميع المستخدمين <span class="tag">يُقرأ أولًا</span></h2>
+    <h3>الوصول والأدوار</h3>
+    <p>يتاح النظام عبر الرابط الرسمي المعلن من الجامعة، ويشترط الوصول إليه متصفحًا حديثًا واتصالًا بالإنترنت وحساب مستخدم مفعَّل يُنشأ من قبل إدارة النظام (أو ينشئه الطالب ذاتيًا من صفحة التسجيل في مساره أدناه). ولا تُشارَك بيانات تسجيل الدخول بين المستخدمين.</p>
+    <table>
+      <tr><th>الدور</th><th>المسار الخاص به في هذا الدليل</th></tr>
+      <tr><td>مدير النقل / مشرف النقل (TRANSPORT_MANAGER / SUPERVISOR)</td><td>الجزء الأول (الإعداد) + مراجعة الطلبات والرحلات ضمن مسار الطالب والتشغيل</td></tr>
+      <tr><td>الطالب (STUDENT)</td><td>الجزء الثاني</td></tr>
+      <tr><td>الموظف (EMPLOYEE)</td><td>الجزء الثالث</td></tr>
+      <tr><td>المحاسبة (ACCOUNTING)</td><td>الجزء الرابع</td></tr>
+      <tr><td>السائق / مشرف الحافلات (DRIVER / BUS_SUPERVISOR)</td><td>الجزء الخامس</td></tr>
+      <tr><td>مدير النظام / مسؤول تقنية المعلومات (SUPER_ADMIN / ICT_ADMIN)</td><td>الجزء السادس</td></tr>
+    </table>
+    <h3>تسجيل الدخول والتنقل</h3>
+    <div class="steps"><ol>
+      <li>يفتح المستخدم الرابط الرسمي للنظام فتظهر صفحة «تسجيل الدخول إلى UEC Transport» بهوية الجامعة.</li>
+      <li>يُدخل عنوان بريده الإلكتروني وكلمة المرور، ثم يختار «دخول». وتدل العلامة (<span class="req">*</span>) على الحقول الإلزامية.</li>
+      <li>عند ظهور رسالة «البريد الإلكتروني أو كلمة المرور غير صحيحة»، ينبغي التحقق من صحة البيانات وعدم وجود مسافات زائدة، ومن استخدام الحساب المخصص للمستخدم ذاته.</li>
+      <li>بعد نجاح الدخول، يُوجَّه المستخدم إلى لوحة التحكم الملائمة لدوره وتظهر له في القائمة الجانبية الأقسام المصرَّح له فقط.</li>
+      <li>يُبدَّل بين العربية والإنجليزية من زر اللغة أعلى الشاشة، مع تغيّر اتجاه الواجهة تبعًا لذلك وحفظ الاختيار تلقائيًا.</li>
+      <li>تُعرَض الإشعارات من أيقونة الجرس، ويتغير كلمة المرور ويُسجَّل الخروج من قائمة المستخدم.</li>
+      <li>يتاح هذا الدليل من داخل النظام عبر زر «دليل المستخدم» أسفل القائمة الجانبية أو أيقونة الدليل أعلى الشاشة.</li>
+    </ol></div>
+    <figure><img src="img-ar/01-login.png"><figcaption>شكل (1): صفحة تسجيل الدخول، وأسفلها رابطا «إنشاء حساب» للطلاب و«دليل المستخدم».</figcaption></figure>
+    <div class="warn"><b class="t">تنبيه أمني:</b> لا تُحفَظ كلمات المرور على أجهزة مشتركة، وتُغيَّر فورًا عند الاشتباه في تسربها.</div>
+
+    <!-- ============ الجزء الأول: مدخل البيانات ============ -->
+    <h2 class="section track" id="track-data">الجزء الأول: مسار مدخل البيانات (إدارة النقل) <span class="tag">الإعداد الأول</span></h2>
+    <p><b>المستخدم:</b> مختص إعداد البيانات بإدارة النقل (مدير النقل أو مشرف النقل). <b>الهدف:</b> تجهيز النظام تجهيزًا كاملًا قبل استقبال أي طلبات. وتعتمد كل خطوة على ما قبلها؛ ويؤدي التقديم على خطوة قبل سابقتها إلى قوائم فارغة أو تعذّر الحفظ.</p>
+    <div class="flow"><span class="flabel">مخطط سير الإعداد الكامل — بالترتيب الإلزامي:</span>
+      <span class="fstep">1 الكليات والأقسام</span><span class="farrow">←</span>
+      <span class="fstep">2 السائقون</span><span class="farrow">←</span>
+      <span class="fstep">3 الحافلات</span><span class="farrow">←</span>
+      <span class="fstep">4 المسارات والمحطات</span><span class="farrow">←</span>
+      <span class="fstep">5 فترة الاشتراك</span><span class="farrow">←</span>
+      <span class="fstep">6 الرسوم</span><span class="farrow">←</span>
+      <span class="fstep">7 الطلاب والموظفون</span><span class="farrow">←</span>
+      <span class="fstep gold">8 الحسابات ثم فتح التقديم</span>
+    </div>
+
+    <h3>الخطوة 1 — الكليات والأقسام</h3>
+    <div class="steps"><ol>
+      <li>من «الكليات والأقسام» تُضاف كل كلية بكود واسم رسمي وحالة تفعيل، ثم تُضاف الأقسام التابعة بالطريقة ذاتها.</li>
+      <li>النتيجة المتوقعة: تظهر الكليات فورًا ضمن قوائم اختيار الطلاب والموظفين في الخطوة 7.</li>
+    </ol></div>
+    <figure><img src="img-ar/05-reference.png"><figcaption>شكل (2): شاشة الكليات والأقسام — يجب إعدادها قبل أي سجلات أشخاص.</figcaption></figure>
+
+    <h3>الخطوة 2 — السائقون (قبل الحافلات)</h3>
+    <div class="steps"><ol>
+      <li>من «السائقون» ثم «سائق جديد» يُدخل الرقم الوظيفي والاسم الكامل ورقم رخصة القيادة ورقم الهاتف والبريد الإلكتروني، ويُفعَّل السجل.</li>
+      <li>السبب في التقديم: الحافلة في الخطوة التالية ترتبط بسائق أساسي وسائق احتياطي من هذه القائمة.</li>
+    </ol></div>
+    <figure><img src="img-ar/07-drivers.png"><figcaption>شكل (3): بيانات السائقين التعريفية قبل ربطهم بالحافلات.</figcaption></figure>
+
+    <h3>الخطوة 3 — الحافلات وسعتها</h3>
+    <div class="steps"><ol>
+      <li>من «الحافلات» ثم «باص جديد» يُدخل رقم الحافلة (<span class="req">*</span>) ورقم اللوحة و<b>السعة</b> (<span class="req">*</span>) وهي عدد مقاعد الركاب الفعلي، والحالة التشغيلية، والسائق والاحتياطي، ورقم جهاز التتبع متى توافر.</li>
+      <li>يتحقق من ظهور الحافلة بحالة مفعَّلة؛ إذ لا تظهر المعطَّلات عند جدولة الرحلات.</li>
+    </ol></div>
+    <figure><img src="img-ar/06-buses.png"><figcaption>شكل (4): الحافلات بسعاتها وحالاتها وسائقيها الأساسيين والاحتياطيين.</figcaption></figure>
+    <div class="warn"><b class="t">تنبيه:</b> السعة المُدخلة تحكم عدد المقاعد المتاحة للتخصيص؛ فقلّتها عن الحقيقة تنشئ قوائم انتظار دون مبرر، وزيادتها تسمح بتجاوز السعة الحقيقية.</div>
+
+    <h3>الخطوة 4 — المسارات ومحطات التوقف</h3>
+    <div class="steps"><ol>
+      <li>من «المسارات» ثم «مسار جديد»: كود المسار (<span class="req">*</span>) والاسم والوصف ونقطة البدء والانتهاء ووقت الوصول ومدة الرحلة بالدقائق واتجاه السير.</li>
+      <li>تُضاف «المحطات» مرتبةً بترتيب مرور الحافلة: الاسم والعنوان والإحداثيات ورقم الترتيب ووقت الركوب المتوقع.</li>
+      <li>يُفعَّل المسار؛ فتظهر محطاته لاحقًا خيارًا للطالب عند «نقطة الركوب» في مساره.</li>
+    </ol></div>
+    <figure><img src="img-ar/08-routes.png"><figcaption>شكل (5): قائمة المسارات وخصائصها، مع أيقونة محطات كل مسار.</figcaption></figure>
+    <div class="note"><b class="t">ملاحظة تنظيمية:</b> يُفضَّل تعريف خدمة الصباح وخدمة العودة مسارين مستقلين باتجاهين متعاكسين ومحطات مرتبة بحسب اتجاه السير.</div>
+
+    <h3>الخطوة 5 — فترة الاشتراك</h3>
+    <div class="steps"><ol>
+      <li>من «فترات الاشتراك»: يُدخل اسم الفترة وتاريخا البدء والانتهاء (الانتهاء لاحق للبدء) وتُفعَّل الفترة.</li>
+      <li>النتيجة: تظهر الفترة للطالب ضمن أول خيارات طلبه. ولا تُفعَّل فترات متداخلة دون مبرر معلن.</li>
+    </ol></div>
+    <figure><img src="img-ar/11-periods.png"><figcaption>شكل (6): فترات الاشتراك التي تقع داخل كل منها الطلبات والرسوم.</figcaption></figure>
+
+    <h3>الخطوة 6 — رسوم المسارات (قبل فتح التقديم)</h3>
+    <div class="steps"><ol>
+      <li>من «الرسوم»: يُعيَّن مبلغ رسمي لكل مسار داخل الفترة المفعَّلة، بسجل واحد (مسار × فترة) قابل للتحديث.</li>
+      <li>الأثر: يظهر الرسم للطالب عند التقديم، وتقارن به المحاسبة المبالغ عند التأكيد؛ وعند قبول الطلب تُلتَقَط قيمته على الاشتراك، فلا تؤثر تعديلاته اللاحقة في اشتراكات قائمة.</li>
+    </ol></div>
+    <figure><img src="img-ar/12-fees.png"><figcaption>شكل (7): الرسوم الرسمية للاشتراك بحسب المسار والفترة.</figcaption></figure>
+
+    <h3>الخطوة 7 — الطلاب والموظفون</h3>
+    <div class="steps"><ol>
+      <li>إدخال فردي: «الطلاب» ← «طالب جديد» (الرقم الجامعي، الاسم، الكلية، الهاتف، البريد)، و«الموظفون» ← «موظف جديد» (الرقم الوظيفي، الاسم، القسم، البريد، وأهلية النقل).</li>
+      <li>أو استيراد جماعي: «الاستيراد» ← تحميل القالب وملؤه ← «معاينة» لتصحيح الأخطاء ← «اعتماد الصفوف الصالحة».</li>
+    </ol></div>
+    <figure><img src="img-ar/09-students.png"><figcaption>شكل (8): قائمة الطلاب، وتُعد بياناتهم مرجعًا لطلبات الاشتراك.</figcaption></figure>
+    <figure><img src="img-ar/10-employees.png"><figcaption>شكل (9): قائمة الموظفين مع مؤشر الأهلية لخدمة النقل.</figcaption></figure>
+    <figure><img src="img-ar/20-import.png"><figcaption>شكل (10): الاستيراد الجماعي بمرحلتي المعاينة والاعتماد.</figcaption></figure>
+    <div class="warn"><b class="t">تنبيه:</b> السجلات المستوردة ملفات تعريفية دون حسابات دخول؛ فينشئ الطالب حسابه بالبريد ذاته فيرتبط بملفه تلقائيًا، أو ينشئ المسؤول الحساب في الخطوة التالية.</div>
+
+    <h3>الخطوة 8 — الحسابات وفتح باب التقديم</h3>
+    <div class="steps"><ol>
+      <li>تُنشأ حسابات المستخدمين وأدوارهم (تفصيلها في الجزء السادس)، مع التنبيه إلى أن الطالب يمكنه إنشاء حسابه ذاتيًا.</li>
+      <li>بعد اكتمال الخطوات 1–7 تصبح قوائم الطالب عند التقديم مكتملة، ويُعلَن فتح باب تقديم الطلبات للفترة المفعَّلة.</li>
+    </ol></div>
+    <div class="danger"><b class="t">أشهر أخطاء بدء التشغيل:</b> فتح التقديم قبل المسارات أو الفترة أو الرسوم — تظهر للطالب قوائم فارغة. المرجع في كل حالة: مخطط سير هذا الجزء.</div>
+
+    <h3>مهام متابعة مستمرة لمختص النقل</h3>
+    <div class="steps"><ol>
+      <li><b>مراجعة الطلبات:</b> من «الطلبات» تُصفَّى الحالات والفترات والمسارات، ويُتَّخذ القرار (قبول فينشأ اشتراك «بانتظار الدفع»، أو رفض بسبب مكتوب، أو إحالة لقائمة الانتظار)، ويُبلَّغ الطالب بالنتيجة.</li>
+      <li><b>جدولة الرحلات:</b> من «الرحلات» ← «جدولة رحلة» ليصبح للسائق رحلاته اليومية (تفصيلها في الجزء الخامس).</li>
+      <li><b>إدارة الاشتراكات والتخصيص:</b> متابعة المقاعد والانتظار وإصدار رموز الصعود وتشغيل التخصيص عند تحرر مقعد (تفصيلها في مسار الطالب بند التخصيص).</li>
+    </ol></div>
+    <figure><img src="img-ar/13-applications.png"><figcaption>شكل (11): قائمة الطلبات المعدّة للمراجعة من جانب إدارة النقل.</figcaption></figure>
+    <figure><img src="img-ar/16-trips.png"><figcaption>شكل (12): شاشة جدولة الرحلات ومتابعتها اليومية.</figcaption></figure>
+
+    <!-- ============ الجزء الثاني: الطالب ============ -->
+    <h2 class="section track" id="track-student">الجزء الثاني: مسار الطالب <span class="tag">من التسجيل إلى الصعود</span></h2>
+    <p><b>المستخدم:</b> الطالب. <b>الهدف:</b> الحصول على اشتراك نشط ورمز صعود، ثم الصعود إلى الحافلة ومتابعة موقعها. <b>متطلبات مسبقة:</b> بريد إلكتروني جامعي، ورقم جامعي، وكلية مسجَّلة لدى إدارة النقل. وتتم الإجراءات بالتسلسل الآتي تمامًا:</p>
+    <div class="flow"><span class="flabel">رحلة الطالب من أول خطوة إلى الصعود:</span>
+      <span class="fstep">1 إنشاء الحساب</span><span class="farrow">←</span>
+      <span class="fstep">2 تسجيل الدخول</span><span class="farrow">←</span>
+      <span class="fstep">3 اختيار الفترة والمسار والمحطة</span><span class="farrow">←</span>
+      <span class="fstep">4 تقديم الطلب</span><span class="farrow">←</span>
+      <span class="fstep">5 مراجعة النقل</span><span class="farrow">←</span>
+      <span class="fstep">6 السداد وتأكيد المحاسبة</span><span class="farrow">←</span>
+      <span class="fstep">7 المقعد أو الانتظار</span><span class="farrow">←</span>
+      <span class="fstep gold">8 رمز QR والصعود</span>
+    </div>
+
+    <h3>الخطوة 1 — إنشاء الحساب (مرة واحدة)</h3>
+    <div class="steps"><ol>
+      <li>من صفحة الدخول يختار «طالب جديد؟ إنشاء حساب».</li>
+      <li>يُدخل البريد الجامعي وكلمة المرور (10+ أحرف بكبير وصغير ورقم) وتأكيدها والاسم الكامل والرقم الجامعي والكلية ورقم الهاتف.</li>
+      <li>عند اختيار «إنشاء الحساب» يُنشأ حسابه وملفه التعريفي معًا ويُسجَّل دخوله تلقائيًا، فينتقل إلى الخطوة التالية مباشرة دون حاجة لدخول منفصل.</li>
+    </ol></div>
+    <figure><img src="img-ar/02-register.png"><figcaption>شكل (13): نموذج إنشاء حساب الطالب.</figcaption></figure>
+    <div class="note"><b class="t">إن ظهرت رسالة تعارض بالبريد:</b> فغالبًا يعود السبب إلى وجود ملف تعريفي مستورَد بالبريد ذاته؛ فيُسجَّل الدخول بالحساب المنشأ مسبقًا أو تُراجَع إدارة النقل لربط الملف بالحساب.</div>
+
+    <h3>الخطوة 2 — تسجيل الدخول ولوحته الأولى</h3>
+    <div class="steps"><ol>
+      <li>في كل مرة لاحقة يسجِّل الطالب دخوله بالبريد وكلمة المرور ذاتهما، فيصل إلى «لوحته» مركزًا لملفه وحالة اشتراكه وآخر طلب.</li>
+      <li>غياب الاشتراك أو الرمز في الزيارة الأولى أمر طبيعي تمامًا؛ إذ لا يظهران إلا بعد إتمام الخطوات التالية (قبول وسداد وتخصيص).</li>
+    </ol></div>
+    <figure><img src="img-ar/21-student-dashboard.png"><figcaption>شكل (14): لوحة الطالب — ملفه وحالة اشتراكه وآخر طلب وبطاقته الرقمية.</figcaption></figure>
+
+    <h3>الخطوة 3 — اختيار الفترة والمسار ومحطة الركوب وتقديم الطلب</h3>
+    <div class="steps"><ol>
+      <li>يختار الطالب «طلب جديد» فيدخل نموذج الطلب.</li>
+      <li>يحدد <b>فترة الاشتراك</b> (<span class="req">*</span>) المناسبة، ثم <b>المسار</b> (<span class="req">*</span>) الذي يناسب سكنه، ثم <b>نقطة الركوب</b> (<span class="req">*</span>) وهي محطة التوقف التي سيلتقي بها الحافلة يوميًا — أو يطلب موقع ركوب مخصصًا بذكر الموقع والعنوان.</li>
+      <li>يتحقق من <b>رسم الاشتراك الرسمي</b> الظاهر للمسار والفترة المختارين قبل الإرسال، ويُدخل رقم هاتفه وأي ملاحظات ذات صلة.</li>
+      <li>يختار «تقديم الطلب»؛ فينتقل الطلب إلى حالة «قيد مراجعة النقل» ويظهر في لوحته وقسم «اشتراكاتي» لاحقًا بحسب حالته.</li>
+    </ol></div>
+    <figure><img src="img-ar/22-student-application.png"><figcaption>شكل (15): نموذج طلب الطالب متضمنًا الفترة والمسار ونقطة الركوب والرسم الرسمي.</figcaption></figure>
+    <div class="warn"><b class="t">إن ظهرت أي قائمة فارغة</b> (لا فترة أو لا مسار أو لا محطات): فهذا يعني أن إدارة النقل لم تُكمِل بعد خطوات الإعداد المقابلة في الجزء الأول (خطوات 4 و5)، ولا يمكن تجاوز ذلك من جانب الطالب.</div>
+
+    <h3>الخطوة 4 — انتظار مراجعة النقل ثم السداد</h3>
+    <div class="steps"><ol>
+      <li>يراجع مختص النقل الطلب (الجزء الأول — مهام المتابعة): قبولٌ ينشئ اشتراكًا «بانتظار الدفع»، أو رفضٌ بسبب مكتوب، أو إحالة لقائمة الانتظار، ويصل الطالب إشعار بالنتيجة.</li>
+      <li>عند القبول يسدد الطالب الرسم المستحق بالطريقة المعتمدة لدى الجامعة (خزنة أو تحويل بحسب الإجراءات المالية).</li>
+      <li><b>تنبيه جوهري:</b> الطالب لا يؤكد السداد بنفسه داخل النظام؛ إذ يقوم مختص المحاسبة بتأكيده بعد التحقق من الاستلام (الجزء الرابع). ويظل الاشتراك «بانتظار الدفع» حتى يتم التأكيد.</li>
+    </ol></div>
+
+    <h3>الخطوة 5 — المقعد أو قائمة الانتظار</h3>
+    <div class="steps"><ol>
+      <li>بمجرد تأكيد السداد يحاول النظام تخصيص مقعد: فإن توافر أصبح الاشتراك «نشطًا»، وإن امتلأ المسار أُدرج في قائمة الانتظار بترتيب زمن الطلب، مع إبلاغ الطالب بموقعه.</li>
+      <li>عند تحرر مقعد لاحقًا يُرقَّى الطالب تلقائيًا من قائمة الانتظار ويُبلَّغ بذلك.</li>
+    </ol></div>
+    <figure><img src="img-ar/14-subscriptions.png"><figcaption>شكل (16): «اشتراكاتي» تعرض حالة كل اشتراك والمقعد والحافلة والفترة.</figcaption></figure>
+    <figure><img src="img-ar/15-waiting-list.png"><figcaption>شكل (17): قائمة الانتظار وترتيبها بحسب المسار والفترة (عرض إداري).</figcaption></figure>
+
+    <h3>الخطوة 6 — رمز الصعود (QR) وحفظه</h3>
+    <div class="steps"><ol>
+      <li>بعد تنشيط الاشتراك يصدر النظام رمز الصعود ويُرسَله للطالب، ويظهر في «كود QR الخاص بي».</li>
+      <li>يحفظ الطالب صورة الرمز على هاتفه فور ظهورها؛ إذ يُعرَض الرمز الكامل مرة واحدة عند الإصدار، ويُمنع مشاركته مع أي شخص.</li>
+      <li>يُقبَل الرمز مرة واحدة في كل اتجاه يوميًا (صباحًا ومساءً) على رحلة مطابقة لمساره فقط.</li>
+    </ol></div>
+    <figure><img src="img-ar/23-student-qr.png"><figcaption>شكل (18): شاشة رمز صعود الطالب — لا يظهر الرمز قبل اكتمال القبول والسداد والتخصيص.</figcaption></figure>
+
+    <h3>الخطوة 7 — قبل الصعود: تتبع الحافلة</h3>
+    <div class="steps"><ol>
+      <li>يفتح الطالب «أتوبيسي» قبل موعد الركوب ليرى موقع الحافلة اللحظي على الخريطة والوقت التقديري للوصول إلى محطته (ETA)، وذلك بعد بدء سائقها الرحلة وتفعيل مشاركة الموقع.</li>
+      <li>يتوجه إلى محطة الركوب المختارة في طلبه، ويُبقي صورة الرمز جاهزة على الهاتف.</li>
+    </ol></div>
+    <figure><img src="img-ar/24-student-bus.png"><figcaption>شكل (19): متابعة الحافلة لحظيًا مع المواعيد التقديرية لمحطات المسار.</figcaption></figure>
+
+    <h3>الخطوة 8 — الصعود فعليًا (صباحًا ومساءً)</h3>
+    <div class="steps"><ol>
+      <li>عند وصول الحافلة يعرض الطالب رمزه للسائق أو المشرف فيمسحه على الرحلة المفتوحة الحالية.</li>
+      <li>تظهر النتيجة فورًا: «مقبول» فيكتمل الصعود، أو «مرفوض» بسبب عام (رمز غير صالح، رحلة خاطئة، استخدام سابق في الاتجاه ذاته اليوم) — وفي الحالة الأخيرة يراجع المشرف الحالة لتداركها (تدوير الرمز عند الحاجة).</li>
+      <li>يُعاد الإجراء ذاته في رحلة العودة برمز الاتجاه المقابل في اليوم ذاته.</li>
+    </ol></div>
+    <div class="danger"><b class="t">أخطاء شائعة في الصعود:</b> عرض لقطة شاشة قديمة قبل التحديث، أو مشاركة الرمز مع زميل، أو الصعود على حافلة مسار آخر — وكلها تؤدي إلى رفض التحقق، ولا يعالجها السائق بتجاوز يدوي بل بتصحيح موثق عبر المشرف.</div>
+    <div class="ok"><b class="t">نهاية المسار:</b> يصبح اشتراك الطالب نشطًا طوال الفترة، ويكتفي يوميًا بفتح «أتوبيسي» وعرض الرمز عند الصعود، مع متابعة أي تحديثات عبر الإشعارات.</div>
+
+    <!-- ============ الجزء الثالث: الموظف ============ -->
+    <h2 class="section track" id="track-employee">الجزء الثالث: مسار الموظف <span class="tag">استفادة يومية دون اشتراك</span></h2>
+    <p><b>المستخدم:</b> الموظف المؤهل لخدمة النقل. <b>التمييز الجوهري عن الطالب:</b> لا يُقدِّم الموظف طلب اشتراك ولا يسدد رسم اشتراك؛ فخدمته قائمة على الأهلية المسبقة والصعود اليومي المسجَّل عبر المشرف عند الحافلة.</p>
+    <div class="flow"><span class="flabel">رحلة الموظف اليومية:</span>
+      <span class="fstep">1 الدخول بالحساب المخصص</span><span class="farrow">←</span>
+      <span class="fstep">2 التحقق من الأهلية</span><span class="farrow">←</span>
+      <span class="fstep">3 التواجد عند محطة الركوب</span><span class="farrow">←</span>
+      <span class="fstep gold">4 إصعاده عبر الماسح</span>
+    </div>
+    <div class="steps"><ol>
+      <li><b>الحساب والأهلية:</b> يُنشئ مسؤول النظام أو مدخل البيانات حساب الموظف (بدور «موظف») ويربطه بملفه الوظيفي، ويحدِّد أهليته للنقل في بياناته (§7 من الجزء الأول). يسجِّل الموظف دخوله فيرى في لوحته بياناته وحالة أهليته.</li>
+      <li><b>قبل الركوب:</b> يتواجد الموظف عند محطة التوقف المناسبة لرحلته في الوقت المتوقع، ويُبقي بياناته (الاسم أو الرقم الوظيفي) جاهزة للتعريف.</li>
+      <li><b>عند الحافلة:</b> يختار السائق أو المشرف في «الماسح» رحلته المفتوحة، ثم يبدِّل الوضع إلى «موظف»، ويبحث باسم الموظف أو رقمه الوظيفي، ويختار «إصعاد» الحساب ذاته — فيُسجَّل صعوده ويُحتسَب ضمن المقاعد.</li>
+      <li><b>المتابعة:</b> تصل للموظف إشعارات حسابه من أيقونة الجرس، ويمكنه مراجعة لوحته لبياناته وحالة الأهلية في أي وقت.</li>
+    </ol></div>
+    <figure><img src="img-ar/30-employee-dashboard.png"><figcaption>شكل (20): لوحة الموظف متضمنةً البيانات الشخصية وأهلية الاستفادة من النقل.</figcaption></figure>
+    <div class="warn"><b class="t">تنبيهات:</b> إن لم تظهر أهلية النقل في لوحة الموظف، فالمرجع هو إدارة النقل لاستكمال بياناته (وضع «مؤهل للنقل»)؛ وإن كان المقعد غير متاح على الرحلة، يُرجأ الصعود لرحلة لاحقة وفق قرار المشرف.</div>
+
+    <!-- ============ الجزء الرابع: المحاسبة ============ -->
+    <h2 class="section track" id="track-accounting">الجزء الرابع: مسار المحاسبة <span class="tag">تأكيد السداد</span></h2>
+    <p><b>المستخدم:</b> المختص المالي (ACCOUNTING). <b>الهدف:</b> مطابقة المبالغ المحصَّلة بالرسوم الرسمية وتأكيد استلامها أو رفض ما لم يثبت، بما يترتب عليه تنشيط الاشتراكات وتخصيص المقاعد.</p>
+    <div class="flow"><span class="flabel">سير معالجة كل دفعة:</span>
+      <span class="fstep">1 عرض غير المؤكدة</span><span class="farrow">←</span>
+      <span class="fstep">2 مطابقة الرسم الرسمي</span><span class="farrow">←</span>
+      <span class="fstep">3 إدخال المبلغ والمرجع</span><span class="farrow">←</span>
+      <span class="fstep gold">4 تأكيد أو رفض موثّق</span>
+    </div>
+    <div class="steps"><ol>
+      <li>يختار المختص «المدفوعات» فيعرض السجلات «غير المؤكدة» أولًا، ويمكنه التصفية بحسب الحالة.</li>
+      <li>يفتح كل سجل فيتحقق من هوية الدافع (الطالب) واشتراكه ومساره و<b>الرسم الرسمي المتوقع</b> مقابل المبلغ المعلن.</li>
+      <li><b>التأكيد:</b> يُدخل المبلغ المستلم فعليًا و<b>مرجع الاستلام</b> (إيصال/تحويل) ويحفظ؛ فتصبح الدفعة «مدفوعة» ويبدأ النظام فورًا محاولة تخصيص المقعد وإصدار الرمز عند النجاح.</li>
+      <li><b>اختلاف المبلغ عن الرسم:</b> لا يُؤكَّد إلا بملاحظات مبررة مكتوبة (إعفاء، تخفيض، سداد جزئي)، ويُحتفظ بذلك في سجل الدفعة والتدقيق.</li>
+      <li><b>الرفض:</b> مع سبب مكتوب عند عدم ثبوت الاستلام أو عدم صحة المرجع؛ ولا يتفعل الاشتراك.</li>
+    </ol></div>
+    <figure><img src="img-ar/18-accounting-payments.png"><figcaption>شكل (21): شاشة مدفوعات المحاسبة — تأكيد أو رفض مع المبلغ والمرجع وتبرير أي فرق.</figcaption></figure>
+    <div class="danger"><b class="t">ضابط مالي ملزم:</b> لا يُؤكَّد أي سداد قبل التحقق الفعلي من استلام قيمته ومرجعه؛ إذ يترتب على التأكيد أثر فوري (تخصيص مقعد وإصدار رمز) لا يُسترد تلقائيًا.</div>
+    <div class="note"><b class="t">نطاق الاطلاع:</b> قسم «الطلاب» لدى المحاسبة للقراءة فقط لغرض التحقق من هويات الدافعين، دون صلاحيات تعديل تشغيلية.</div>
+
+    <!-- ============ الجزء الخامس: السائق ============ -->
+    <h2 class="section track" id="track-driver">الجزء الخامس: مسار السائق ومشرف الحافلات <span class="tag">تشغيل الرحلة</span></h2>
+    <p><b>المستخدم:</b> السائق (DRIVER) ومشرف الحافلات (BUS_SUPERVISOR). <b>مدخل التشغيل:</b> رحلة مجدولة مسبقًا من إدارة النقل (الجزء الأول). <b>محظورات:</b> لا صعود على رحلة لم تُفتَح، ولا رحلتان مفتوحتان للحافلة أو السائق ذاته في وقت واحد.</p>
+    <div class="flow"><span class="flabel">دورة حياة الرحلة في يوم التشغيل:</span>
+      <span class="fstep">1 استلام الرحلة المجدولة</span><span class="farrow">←</span>
+      <span class="fstep">2 بدء الركوب + مشاركة الموقع</span><span class="farrow">←</span>
+      <span class="fstep">3 مسح رموز الطلاب</span><span class="farrow">←</span>
+      <span class="fstep">4 إصعاد الموظفين</span><span class="farrow">←</span>
+      <span class="fstep gold">5 انطلاق ← وصول ← إغلاق</span>
+    </div>
+    <h3>الخطوة 1 — استلام رحلات اليوم وفتح الرحلة</h3>
+    <div class="steps"><ol>
+      <li>يسجِّل السائق دخوله فيجد في «لوحة السائق» رحلات اليوم المسندة إليه فقط، مع نسبة الإشغال لكل رحلة.</li>
+      <li>عند بدء الخدمة يختار «بدء الركوب» على الرحلة الحالية؛ فتنتقل إلى مرحلة قبول الصعود، ولا تقبل أي مسح قبل ذلك.</li>
+    </ol></div>
+    <figure><img src="img-ar/25-driver-dashboard.png"><figcaption>شكل (22): لوحة السائق — رحلات اليوم ومراحل التنفيذ ومشاركة الموقع.</figcaption></figure>
+    <h3>الخطوة 2 — مشاركة الموقع (GPS)</h3>
+    <div class="steps"><ol>
+      <li>يفعِّل السائق «مشاركة الموقع» فور فتح الرحلة ويمنح إذن الموقع للمتصفح عند الطلب.</li>
+      <li>تُرسَل الإحداثيات دوريًا ما دامت الرحلة مفتوحة، وتظهر في «التشغيل الحي» ولدى الطلاب في «أتوبيسي».</li>
+    </ol></div>
+    <h3>الخطوة 3 — التحقق من صعود الطلاب</h3>
+    <div class="steps"><ol>
+      <li>يفتح «الماسح» ويتأكد من اختيار الرحلة المفتوحة الحالية.</li>
+      <li>يمسح رمز كل طالب بالكاميرا أو يُدخله يدويًا في «كود الصعود» ثم «تحقق»؛ فتظهر «مقبول» أو «مرفوض» مع سبب عام فورًا.</li>
+      <li>يُراجَع سجل «آخر عمليات المسح» دوريًا للتحقق من سلامة الصعود ومتابعة عدد المقاعد المصعَّدة.</li>
+    </ol></div>
+    <figure><img src="img-ar/26-driver-scan.png"><figcaption>شكل (23): ماسح الصعود — اختيار الرحلة المفتوحة وإدخال الرمز وسجل العمليات الأخيرة.</figcaption></figure>
+    <h3>الخطوة 4 — إصعاد الموظفين المؤهلين</h3>
+    <div class="steps"><ol>
+      <li>يبدِّل المشرف وضع الماسح إلى «موظف»، فيبحث باسم الموظف أو رقمه الوظيفي (حرفان على الأقل).</li>
+      <li>يختار الموظف المؤهل ثم «إصعاد»؛ فيُسجَّل ركوبه على الرحلة ذاتها ويُحتسَب ضمن الإشغال.</li>
+    </ol></div>
+    <h3>الخطوة 5 — انطلاق الرحلة ثم إغلاقها</h3>
+    <div class="steps"><ol>
+      <li>بعد اكتمال الصعود يختار السائق «انطلاق»؛ ويستمر التتبع أثناء السير مع إمكانية استمرار التحقق وفق قواعد الرحلة المفتوحة.</li>
+      <li>عند الوصول يختار «وصول» ثم «إغلاق الرحلة»؛ فتُقفل نهائيًا ولا تقبل أي مسح لاحق، وتُوقَف مشاركة الموقع.</li>
+      <li>عند الطوارئ (عطل أو تعذّر التنفيذ) يُلغِي الرحلة بسبب معلن، أو تُعاد إحالتها إلى حافلة/سائق بديل من إدارة النقل دون إلغائها.</li>
+    </ol></div>
+    <div class="danger"><b class="t">ضابط الاحتيال الأساسي:</b> يُقبَل رمز الصعود مرة واحدة لكل اتجاه في اليوم؛ أي مسح إضافي في الاتجاه ذاته يُرفَض ولو صح الرمز، ولا يُتجاوَز يدويًا — المعالجة تكون بالتدوير الموثق من إدارة النقل.</div>
+
+    <!-- ============ الجزء السادس: الإدارة ============ -->
+    <h2 class="section track" id="track-admin">الجزء السادس: مسار الإدارة <span class="tag">المستخدمون والتدقيق والإعدادات</span></h2>
+    <p><b>المستخدم:</b> مدير النظام (SUPER_ADMIN) ومسؤول تقنية المعلومات (ICT_ADMIN). <b>الهدف:</b> إدارة الحسابات والأدوار، وضمان سلامة السجل، وضبط إعدادات التشغيل.</p>
+    <div class="steps"><ol>
+      <li><b>المستخدمون:</b> تُنشأ الحسابات وتُسند الأدوار وتُفعَّل أو تُعطَّل من «المستخدمون» — حساب واحد لكل شخص، ودور واحد على الأقل، وكلمة مرور مستوفية لسياسة القوة. ويُستثنى الطالب الذي ينشئ حسابه ذاتيًا (الجزء الثاني).</li>
+      <li><b>لوحة الإدارة:</b> مؤشرات عامة للمتابعة (حافلات، اشتراكات نشطة، طلبات ومدفوعات معلّقة، صعود اليوم).</li>
+      <li><b>سجل التدقيق:</b> مراجعة الإجراءات الموثقة بحسب الفاعل والوقت والنوع عند التحقيق في المخالفات أو الشكاوى.</li>
+      <li><b>الإعدادات:</b> ضبط مفاتيح تشغيل النظام ثم «حفظ الإعدادات»؛ وتُعامَل بحذر لكون أثرها فوريًا على الخدمة.</li>
+    </ol></div>
+    <figure><img src="img-ar/03-admin-dashboard.png"><figcaption>شكل (24): لوحة تحكم الإدارة ومؤشراتها العامة.</figcaption></figure>
+    <figure><img src="img-ar/27-admin-users.png"><figcaption>شكل (25): إدارة حسابات المستخدمين وأدوارهم.</figcaption></figure>
+    <figure><img src="img-ar/28-audit.png"><figcaption>شكل (26): سجل التدقيق للقراءة والمراجعة.</figcaption></figure>
+    <figure><img src="img-ar/29-settings.png"><figcaption>شكل (27): إعدادات تشغيل النظام.</figcaption></figure>
+    <figure><img src="img-ar/32-change-password.png"><figcaption>شكل (28): تغيير كلمة المرور ومتطلبات قوتها من قائمة المستخدم.</figcaption></figure>
+
+    <!-- قواعد -->
+    <h2 class="section" id="rules">قواعد الاستخدام الملزمة <span class="tag">لجميع الأدوار</span></h2>
+    <div class="danger"><b class="t">أولًا — الاستحقاق الفردي:</b> لا يُخصَّص مقعد ولا يُصدَر رمز صعود إلا لصاحب اشتراك نشط بعد تأكيد السداد؛ ولا يُصعَد أي راكب خارج ذلك.</div>
+    <div class="danger"><b class="t">ثانيًا — الاستخدام الأحادي للرمز:</b> مرة واحدة لكل اتجاه يوميًا، ويُمنع مشاركته، ويُدوَّر أو يُلغَى عند الاشتباه في تسربه.</div>
+    <div class="warn"><b class="t">ثالثًا — أولوية الإعداد والرسوم:</b> تُستكمَل البيانات الأساسية وتُعتمَد الرسوم قبل فتح التقديم، إذ تُثبَّت قيمة الرسم على الاشتراك وقت القبول.</div>
+    <div class="warn"><b class="t">رابعًا — الرحلة المفتوحة الواحدة:</b> تُفتَح الرحلة الصحيحة قبل أي تحقق، ولا تقبل الرحلة المغلقة أو الملغاة أي صعود.</div>
+    <div class="note"><b class="t">خامسًا — دقة التتبع:</b> تُفعَّل مشاركة الموقع منذ بدء الرحلة وتُوقَف عند إغلاقها.</div>
+    <div class="ok"><b class="t">سادسًا — التوثيق الكامل:</b> تُسجَّل المدفوعات والمسحات والطلبات في سجل التدقيق، وتُجرى التصحيحات داخل النظام حفاظًا على السلامة المالية والتشغيلية.</div>
+
+    <!-- مشاكل -->
+    <h2 class="section" id="trouble">معالجة المشكلات الشائعة <span class="tag">بحسب الدور</span></h2>
+    <table>
+      <tr><th style="width:20%">الدور</th><th style="width:26%">المشكلة</th><th style="width:26%">السبب المرجح</th><th>الإجراء الموصى به</th></tr>
+      <tr><td>الجميع</td><td>«البريد الإلكتروني أو كلمة المرور غير صحيحة»</td><td>بيانات غير صحيحة أو حساب غير مفعَّل</td><td>التحقق من البيانات وعدم وجود مسافات؛ ومراجعة الإدارة عند الاستمرار.</td></tr>
+      <tr><td>الجميع</td><td>قفل مؤقت للحساب</td><td>محاولات فاشلة متكررة</td><td>الانتظار أو طلب إعادة الضبط من الإدارة.</td></tr>
+      <tr><td>الطالب</td><td>قوائم فارغة في الطلب</td><td>فترة/مسار/محطات غير مُعدّة بعد</td><td>إبلاغ إدارة النقل لاستكمال الجزء الأول (الخطوات 4–5).</td></tr>
+      <tr><td>الطالب</td><td>لا يظهر رمز الصعود</td><td>اشتراك غير نشط بعد</td><td>متابعة التسلسل: طلب ← مراجعة ← سداد ← تخصيص.</td></tr>
+      <tr><td>الطالب/السائق</td><td>رفض المسح: «رحلة خاطئة»</td><td>مسح على رحلة غير مطابقة للمسار</td><td>فتح الرحلة الحالية الصحيحة وإعادة المسح.</td></tr>
+      <tr><td>الطالب/السائق</td><td>رفض المسح: «استُخدم من قبل»</td><td>مسح سابق في الاتجاه ذاته اليوم</td><td>سلوك مقصود ضد الاحتيال؛ يعالجه المشرف بتدوير موثق.</td></tr>
+      <tr><td>الطالب/المشرف</td><td>الحافلة لا تظهر في التتبع</td><td>مشاركة موقع غير مفعَّلة أو رحلة غير مفتوحة</td><td>يُفعِّل السائق المشاركة على رحلة مفتوحة.</td></tr>
+      <tr><td>الموظف</td><td>لا تظهر أهلية النقل</td><td>بيانات الأهلية غير مستكملة</td><td>مراجعة إدارة النقل لضبط ملف الموظف.</td></tr>
+      <tr><td>المحاسبة</td><td>مبلغ مختلف عن الرسم</td><td>إعفاء أو تخفيض أو سداد جزئي</td><td>عدم التأكيد إلا بملاحظات مبررة مكتوبة.</td></tr>
+      <tr><td>مدخل البيانات</td><td>مسار ممتلئ وقوائم انتظار طويلة</td><td>سعة الحافلات المرتبطة غير كافية</td><td>زيادة حافلة أو سعة، وتشغيل التخصيص عند تحرر مقعد.</td></tr>
+      <tr><td>الجميع</td><td>منع الوصول (403)</td><td>صلاحية غير كافية للدور الحالي</td><td>استخدام الحساب المخوَّل أو طلب تعديل الدور من الإدارة.</td></tr>
+      <tr><td>السائق</td><td>كاميرا الماسح لا تعمل</td><td>إذن كاميرا أو ظروف اتصال</td><td>منح الإذن من المتصفح أو الإدخال اليدوي للرمز فورًا.</td></tr>
+    </table>
+
+    <!-- تحقق -->
+    <h2 class="section" id="checklist">قائمة التحقق قبل بدء التشغيل الرسمي <span class="tag">Pre-Go-Live</span></h2>
+    <ul class="check">
+      <li>اكتمال إعداد الكليات والأقسام والسائقين والحافلات بسعات صحيحة (الجزء الأول: 1–3).</li>
+      <li>اعتماد المسارات بمحطاتها مرتبةً وبإحداثياتها وأوقات ركوبها (الجزء الأول: 4).</li>
+      <li>تفعيل فترة الاشتراك وتعيين رسوم كل مسار داخلها (الجزء الأول: 5–6).</li>
+      <li>استيراد الطلاب والموظفين أو إدخالهم بمطابقة بريدهم لحساباتهم (الجزء الأول: 7).</li>
+      <li>إنشاء حسابات الأدوار وتجربتها (الجزء الأول: 8 والجزء السادس).</li>
+      <li>تنفيذ دورة طالب كاملة للتحقق: تسجيل ← طلب ← مراجعة ← سداد ← تخصيص ← رمز ← رحلة ← مسح ← إغلاق (الجزء الثاني).</li>
+      <li>التحقق من صعود موظف مؤهل عبر الماسح وإظهار أهليته في لوحته (الجزء الثالث).</li>
+      <li>التحقق من ظهور الموقع في «التشغيل الحي» وفي «أتوبيسي» لدى طالب (الجزء الخامس).</li>
+      <li>تنزيل تقارير الصعود اليومي والمدفوعات ومراجعتها (الجزء الرابع والتشغيل الحي).</li>
+      <li>تهيئة البريد الإلكتروني لضمان وصول إشعارات القبول والسداد والرموز، وتوزيع هذا الدليل (PDF) على المعنيين.</li>
+    </ul>
+    <div class="ok"><b class="t">خاتمة:</b> يقتضي بدء التشغيل الرسمي استيفاء القائمة أعلاه، على أن يستمر العمل اليومي بحسب سلسلة كل مسار في هذا الدليل، وتُتابَع الطلبات والمدفوعات والرحلات أولًا بأول من الجهات المختصة.</div>
+
+    <!-- ملحق -->
+    <h2 class="section" id="appendix">ملحق: مصطلحات معتمدة والدعم الفني <span class="tag">مرجعية سريعة</span></h2>
+    <table>
+      <tr><th style="width:30%">المصطلح</th><th>المعنى المقصود في هذا الدليل</th></tr>
+      <tr><td>فترة الاشتراك</td><td>النطاق الزمني الذي تُقدَّم فيه الطلبات وتسري خلاله الاشتراكات والرسوم.</td></tr>
+      <tr><td>تخصيص المسار</td><td>ربط الحافلة والسائق بمسار وفترة لغرض تخصيص المقاعد عليهما.</td></tr>
+      <tr><td>رمز الصعود (QR)</td><td>رمز إلكتروني فريد يُصدَر للطالب صاحب الاشتراك النشط للتحقق من صعوده.</td></tr>
+      <tr><td>قائمة الانتظار</td><td>قائمة طلبات مرتبة زمنيًا تُدرَج فيها الاشتراكات عند امتلاء سعة المسار.</td></tr>
+      <tr><td>الاستغلال (Load Factor)</td><td>نسبة المقاعد المشغولة إلى المقاعد المعروضة على المسار أو الرحلة.</td></tr>
+      <tr><td>التدقيق</td><td>السجل الموثَّق للإجراءات المنفذة داخل النظام مع الفاعل والوقت.</td></tr>
+    </table>
+    <p>عند الحاجة إلى مساعدة فنية يتواصل المستخدم مع إدارة النقل بوصفها الجهة المشغِّلة للخدمة، أو مع إدارة النظام بشأن الحسابات والأدوار والإعدادات، مع ذكر رقم الطلب أو الرحلة والوقت الذي وقعت فيه المشكلة لسرعة المعالجة.</p>
+
+  </div>
+
+  <div class="foot">
+    <img src="img-ar/uec-footer-logo.webp" alt="جامعة شرق العاصمة"><br>
+    جامعة شرق العاصمة · نظام إدارة نقل الجامعة (UTMS) · دليل المستخدم — الإصدار 3.0 (ديسمبر 2026)
+  </div>
+</div>
+</body>
+</html>

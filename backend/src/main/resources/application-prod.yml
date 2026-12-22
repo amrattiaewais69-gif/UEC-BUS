@@ -1,0 +1,19 @@
+# Production profile: strict security, no seed, real SMTP.
+spring:
+  jpa:
+    hibernate:
+      # MySQL schema is managed by Hibernate from the entities (first boot creates it).
+      ddl-auto: update
+  mail:
+    properties:
+      mail.smtp.auth: true
+      mail.smtp.starttls.enable: true
+
+app:
+  dev-seed:
+    enabled: false
+
+logging:
+  level:
+    root: INFO
+    edu.uec.utms: INFO

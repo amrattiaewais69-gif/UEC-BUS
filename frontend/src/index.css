@@ -1,0 +1,41 @@
+@import url('https://fonts.googleapis.com/css2?family=Lato:wght@400;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: Lato, Inter, 'Segoe UI', Tahoma, Arial, sans-serif;
+  }
+  body {
+    @apply bg-gray-50 text-gray-800 antialiased;
+  }
+  * {
+    @apply outline-none;
+  }
+  :focus-visible {
+    @apply ring-2 ring-primary-600 ring-offset-2;
+  }
+}
+
+@layer components {
+  .input-base {
+    @apply w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 placeholder-gray-400 shadow-sm transition focus:border-primary-600 focus:ring-1 focus:ring-primary-600 disabled:cursor-not-allowed disabled:bg-gray-100;
+  }
+  .btn-base {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-600 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-primary {
+    @apply btn-base bg-gold-500 text-navy hover:bg-gold-600;
+  }
+  .btn-secondary {
+    @apply btn-base border border-gray-300 bg-white text-gray-700 hover:bg-gray-50;
+  }
+  .btn-danger {
+    @apply btn-base bg-red-600 text-white hover:bg-red-700;
+  }
+  .card {
+    @apply rounded-xl border border-gray-100 bg-white shadow-sm;
+  }
+}

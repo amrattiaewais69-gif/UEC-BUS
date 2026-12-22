@@ -1,0 +1,24 @@
+# TEST-ONLY profile: legacy suites run on embedded PostgreSQL via Zonky (not shipped in the app).
+# Production/dev runtime database is MySQL (see application.yml).
+# Dev seed stays ON so every test runs against the documented baseline
+# (22 permissions / 9 roles / 8 accounts / directory / fleet / routes / period).
+spring:
+  flyway:
+    enabled: true
+  jpa:
+    show-sql: false
+
+app:
+  dev-seed:
+    enabled: true
+  security:
+    # Suites log in far more than 10 times/minute from one IP; rate limiting is
+    # exercised separately by RateLimitIntegrationTest (own context, re-enabled).
+    rate-limit-enabled: false
+  jwt:
+    cookie-secure: false
+
+logging:
+  level:
+    root: WARN
+    edu.uec.utms: INFO

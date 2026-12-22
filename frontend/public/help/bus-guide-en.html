@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<title>University Transportation Management System — User Guide | University of East Capital</title>
+<style>
+  @page { size: A4; margin: 13mm 11mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Tahoma, Arial, sans-serif; color:#1e2430; margin:0; background:#efeaf9; font-size:14px; line-height:1.75; }
+  .sheet { max-width:1000px; margin:26px auto; background:#fff; border-radius:18px; overflow:hidden; box-shadow:0 14px 44px rgba(46,37,85,.16); }
+  .cover { background:linear-gradient(125deg,#4e4099,#2e2555 70%); color:#fff; padding:30px 44px 34px; text-align:center; }
+  .cover img.logo { width:128px; height:auto; background:#fff; border-radius:16px; padding:8px; }
+  .cover .eyebrow { color:#e6d9a8; font-size:.8rem; letter-spacing:.16em; font-weight:700; margin-top:14px; }
+  .cover h1 { margin:6px 0 2px; font-size:2.05rem; }
+  .cover .sub { color:#d3c8f2; margin:0; font-size:1.02rem; }
+  .cover .goldline { width:110px; height:4px; background:linear-gradient(90deg,#d4af37,#f5e27a); border-radius:99px; margin:18px auto 0; }
+  .meta { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:16px; }
+  .meta span { background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.25); border-radius:99px; padding:4px 14px; font-size:.78rem; }
+  .body { padding:8px 44px 44px; }
+  h2.section { background:#f3f0fc; border-left:6px solid #4e4099; border-radius:10px; padding:11px 18px; font-size:1.28rem; color:#2e2555; margin:38px 0 8px; page-break-after:avoid; }
+  h2.section .tag { float:right; background:#4e4099; color:#fff; font-size:.68rem; border-radius:99px; padding:3px 12px; margin-top:5px; }
+  h2.track { background:linear-gradient(125deg,#4e4099,#2e2555); color:#fff; border:none; }
+  h2.track .tag { background:linear-gradient(90deg,#d4af37,#f5e27a); color:#2e2555; }
+  h3 { color:#4e4099; font-size:1.05rem; margin:22px 0 4px; page-break-after:avoid; }
+  p, li { font-size:.96rem; }
+  .lead { color:#556072; }
+  .steps { background:#fdfcff; border:1px solid #e6e1f5; border-radius:12px; padding:14px 18px 8px; margin:10px 0 16px; }
+  .steps ol { counter-reset:step; list-style:none; padding:0; margin:0; }
+  .steps li { counter-increment:step; padding-left:36px; position:relative; min-height:27px; margin-bottom:6px; }
+  .steps li::before { content:counter(step); position:absolute; left:0; top:2px; width:25px; height:25px; border-radius:50%; background:#4e4099; color:#fff; font-size:.8rem; font-weight:800; display:flex; align-items:center; justify-content:center; }
+  .warn,.danger,.ok,.note { border-radius:12px; padding:12px 16px; margin:12px 0; page-break-inside:avoid; }
+  .warn { background:#fff8e6; border:1.5px solid #e8c96a; } .warn b.t{ color:#8a6d14; }
+  .danger { background:#fef2f2; border:1.5px solid #f0b4b4; } .danger b.t{ color:#b91c1c; }
+  .ok { background:#eefaf3; border:1.5px solid #a9dfc4; } .ok b.t{ color:#067647; }
+  .note { background:#f3f0fc; border:1.5px solid #cfc3f0; } .note b.t{ color:#2e2555; }
+  table { width:100%; border-collapse:collapse; margin:10px 0 16px; font-size:.9rem; }
+  th { background:#4e4099; color:#fff; padding:9px 12px; text-align:left; font-size:.82rem; }
+  td { border-bottom:1px solid #eee9fa; padding:9px 12px; vertical-align:top; }
+  tr:nth-child(even) td { background:#fbfaff; }
+  .req { color:#c62828; font-weight:800; }
+  figure { margin:14px 0 20px; page-break-inside:avoid; }
+  figure img { width:100%; border:1px solid #e0d8f5; border-radius:12px; box-shadow:0 6px 20px rgba(46,37,85,.08); }
+  figcaption { font-size:.82rem; color:#6b7385; text-align:center; margin-top:7px; }
+  .kbd { background:#efeafc; border:1px solid #d8cdf5; border-radius:6px; padding:0 7px; font-weight:700; color:#2e2555; font-size:.85em; }
+  .toc { background:#f8f6fe; border-radius:12px; padding:18px 24px; margin-top:24px; }
+  .toc a { color:#4e4099; text-decoration:none; font-weight:600; }
+  .toc li { margin-bottom:7px; }
+  .check li { list-style:none; } .check { padding-left:6px; }
+  .check li::before { content:"☐ "; color:#4e4099; font-weight:800; }
+  .rolecards { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:14px 0 6px; }
+  @media (max-width:760px){ .rolecards{ grid-template-columns:1fr 1fr; } }
+  .rolecard { display:block; text-decoration:none; border:2px solid #e6e1f5; border-radius:16px; padding:16px 14px; text-align:center; background:#fdfcff; color:#2e2555; }
+  .rolecard:hover { border-color:#4e4099; background:#f3f0fc; }
+  .rolecard .ric { font-size:1.9rem; display:block; margin-bottom:4px; }
+  .rolecard b { display:block; font-size:1.02rem; }
+  .rolecard span { display:block; color:#6b7385; font-size:.8rem; line-height:1.6; margin-top:3px; }
+  .flow { display:flex; flex-wrap:wrap; align-items:center; gap:6px; background:#f3f0fc; border:1.5px solid #cfc3f0; border-radius:12px; padding:12px 14px; margin:12px 0 16px; }
+  .flow .fstep { background:#4e4099; color:#fff; border-radius:999px; padding:4px 13px; font-size:.83rem; font-weight:700; }
+  .flow .fstep.gold { background:linear-gradient(90deg,#d4af37,#f5e27a); color:#2e2555; }
+  .flow .farrow { color:#4e4099; font-weight:900; }
+  .flow .flabel { width:100%; font-size:.78rem; font-weight:800; color:#2e2555; margin-bottom:2px; }
+  .foot { text-align:center; color:#8a93a6; font-size:.8rem; padding:0 44px 32px; }
+  .foot img { width:150px; opacity:.85; margin-bottom:8px; }
+  .print-fab { position:fixed; bottom:18px; left:18px; z-index:50; display:inline-flex; align-items:center; gap:8px; background:#4e4099; color:#fff; border:none; border-radius:999px; padding:12px 20px; font-size:.9rem; font-weight:800; cursor:pointer; box-shadow:0 10px 26px rgba(46,37,85,.35); font-family:inherit; }
+  .print-fab:hover { background:#2e2555; }
+  .back-fab { position:fixed; top:18px; left:18px; z-index:50; display:inline-flex; align-items:center; gap:8px; background:#fff; color:#4e4099; border:1.5px solid #4e4099; border-radius:999px; padding:10px 18px; font-size:.88rem; font-weight:800; cursor:pointer; box-shadow:0 8px 22px rgba(46,37,85,.18); text-decoration:none; font-family:inherit; }
+  .back-fab:hover { background:#f3f0fc; }
+  .lang-switch { position:fixed; top:18px; right:18px; z-index:50; background:#fff; border:1.5px solid #cfc3f0; border-radius:999px; padding:8px 16px; font-size:.85rem; font-weight:800; box-shadow:0 8px 22px rgba(46,37,85,.15); }
+  .lang-switch a { color:#4e4099; text-decoration:none; padding:2px 6px; border-radius:999px; }
+  .lang-switch a.active { background:#4e4099; color:#fff; }
+  @media print {
+    body{background:#fff; font-size:12px; line-height:1.6;}
+    .sheet{box-shadow:none;margin:0;border-radius:0;max-width:none;}
+    .body{padding:4px 0 0;}
+    .print-fab,.back-fab,.lang-switch{ display:none !important; }
+    h2.section{ margin:16px 0 4px; font-size:1.1rem; padding:8px 12px; }
+    h3{ margin:12px 0 2px; }
+    figure{ margin:8px 0 12px; }
+    figure img{ width:80%; display:block; margin:0 auto; }
+    .cover{ padding:18px 20px 20px; }
+    .cover img.logo{ width:84px; }
+    .cover h1{ font-size:1.6rem; }
+    .rolecard{ page-break-inside:avoid; }
+  }
+</style>
+</head>
+<body>
+<a class="lang-switch" href="bus-guide-ar.html" title="Arabic version">العربية | <b>English</b></a>
+<a class="back-fab" href="/" title="Back to the system">🏠 Back to the System</a>
+<button class="print-fab" onclick="window.print()" title="Print or save as PDF">🖨️ Print / Save PDF</button>
+<div class="sheet">
+
+  <div class="cover">
+    <img class="logo" src="img/uec-logo.png" alt="University of East Capital">
+    <div class="eyebrow">UNIVERSITY OF EAST CAPITAL</div>
+    <h1>University Transportation<br>Management System User Guide</h1>
+    <p class="sub">UEC Transport (UTMS)</p>
+    <p style="color:#e9e2fb;margin:10px 0 0">A role-based practical guide — every reader starts from their own track</p>
+    <div class="goldline"></div>
+    <div class="meta"><span>Version 3.0</span><span>December 2026</span><span>UEC Transport</span><span>Environment: Production</span></div>
+    <div style="margin-top:18px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+      <a href="/" style="display:inline-block;background:#fff;color:#2e2555;border:1.5px solid #d4af37;border-radius:999px;padding:11px 26px;font-size:.95rem;font-weight:800;text-decoration:none">🏠 Back to the System</a>
+      <button onclick="window.print()" style="background:linear-gradient(90deg,#d4af37,#f5e27a);color:#2e2555;border:none;border-radius:999px;padding:11px 26px;font-size:.95rem;font-weight:800;cursor:pointer;font-family:inherit">🖨️ Print / Save PDF</button>
+    </div>
+  </div>
+
+  <div class="body">
+
+    <h3 style="margin-top:18px">Document Control</h3>
+    <table>
+      <tr><th style="width:28%">Item</th><th>Details</th></tr>
+      <tr><td>System</td><td>University Transportation Management System — University of East Capital (UEC Transport — UTMS)</td></tr>
+      <tr><td>Owning entity</td><td>University of East Capital — Transport Administration</td></tr>
+      <tr><td>Intended users</td><td>Data-entry and transport staff, students, employees, Accounting, drivers and bus supervisors, system administration</td></tr>
+      <tr><td>Operating environment</td><td>Online system accessible at the University's officially announced address (target production domain: <span class="kbd">bus.uec.edu.eg</span>)</td></tr>
+      <tr><td>Organization of this guide</td><td>A short section common to all users, followed by an independent track per role: Data Entry, Student, Employee, Accounting, Driver/Supervisor, Administration</td></tr>
+      <tr><td>Document version</td><td>Version 3.0 — December 2026</td></tr>
+    </table>
+
+    <h3>Choose Your Track</h3>
+    <p class="lead">This guide is organized by user role, so that each reader finds their own procedures in one sequential place without reading the entire document. Please select the appropriate track:</p>
+    <div class="rolecards">
+      <a class="rolecard" href="#track-data"><span class="ric">⌨️</span><b>Data Entry / Transport</b><span>Faculties, drivers, buses, routes, periods, fees, students and accounts — in the mandatory order</span></a>
+      <a class="rolecard" href="#track-student"><span class="ric">🎓</span><b>Student</b><span>Registration → application → payment → seat → QR → boarding &amp; tracking</span></a>
+      <a class="rolecard" href="#track-employee"><span class="ric">🧑‍💼</span><b>Employee</b><span>Eligibility check → daily boarding via supervisor → notifications</span></a>
+      <a class="rolecard" href="#track-accounting"><span class="ric">💳</span><b>Accounting</b><span>Fee matching → payment confirmation or rejection → effect on subscription</span></a>
+      <a class="rolecard" href="#track-driver"><span class="ric">🚌</span><b>Driver / Bus Supervisor</b><span>Open trip → share location → scan codes → board employees → close</span></a>
+      <a class="rolecard" href="#track-admin"><span class="ric">🛠️</span><b>Administration</b><span>Users &amp; roles → audit log → system settings</span></a>
+    </div>
+
+    <div class="toc">
+      <h3 style="margin-top:0">Contents</h3>
+      <ol>
+        <li><a href="#intro">Introduction: objectives and scope</a></li>
+        <li><a href="#common">Common section: access, roles, sign-in and navigation</a></li>
+        <li><a href="#track-data">Part 1 — Data-entry track: setting up data in the approved order</a></li>
+        <li><a href="#track-student">Part 2 — Student track: from registration to boarding</a></li>
+        <li><a href="#track-employee">Part 3 — Employee track: eligibility and daily boarding</a></li>
+        <li><a href="#track-accounting">Part 4 — Accounting track: reviewing and confirming payments</a></li>
+        <li><a href="#track-driver">Part 5 — Driver/supervisor track: operating trips and scanning</a></li>
+        <li><a href="#track-admin">Part 6 — Administration track: users, audit and settings</a></li>
+        <li><a href="#rules">Binding rules of use for all roles</a></li>
+        <li><a href="#trouble">Troubleshooting common problems</a></li>
+        <li><a href="#checklist">Pre-go-live verification checklist</a></li>
+        <li><a href="#appendix">Appendix: approved terminology and support</a></li>
+      </ol>
+    </div>
+
+    <!-- Introduction -->
+    <h2 class="section" id="intro">Introduction <span class="tag">Objectives</span></h2>
+    <p>The University Transportation Management System is an integrated electronic platform for managing university transport services: from master data, through student subscription applications, their review and fee-payment confirmation, to seat allocation, boarding-QR issuance, daily trip operation, and real-time bus tracking. Screen and option names appear in quotation marks exactly as displayed in the user interface.</p>
+    <ul>
+      <li>Standardizing and documenting subscription-application and review procedures electronically.</li>
+      <li>Ensuring that collected amounts match the official approved fee for each route and subscription period.</li>
+      <li>Managing bus capacity and seats accurately, with organized waiting lists when routes are full.</li>
+      <li>Electronically verifying boarding eligibility and preventing duplication or fraud.</li>
+      <li>Providing live bus positions and estimated arrival times to students.</li>
+    </ul>
+    <div class="note"><b class="t">Methodological note:</b> no material operational action is performed outside the system; all actions (applications, payments, seat allocations, QR scans, trips) are recorded in a reviewable audit log.</div>
+
+    <!-- Common -->
+    <h2 class="section track" id="common">Common Section for All Users <span class="tag">Read first</span></h2>
+    <h3>Access and roles</h3>
+    <p>The system is available at the University's officially announced address. Access requires a modern browser, an Internet connection, and an activated user account created by the system administration (or, for students, created independently from the registration page in their track below). Sign-in credentials must never be shared between users.</p>
+    <table>
+      <tr><th>Role</th><th>Its track in this guide</th></tr>
+      <tr><td>Transport Manager / Supervisor (TRANSPORT_MANAGER / SUPERVISOR)</td><td>Part 1 (setup) + application review and trips within the student and operations flow</td></tr>
+      <tr><td>Student (STUDENT)</td><td>Part 2</td></tr>
+      <tr><td>Employee (EMPLOYEE)</td><td>Part 3</td></tr>
+      <tr><td>Accounting (ACCOUNTING)</td><td>Part 4</td></tr>
+      <tr><td>Driver / Bus Supervisor (DRIVER / BUS_SUPERVISOR)</td><td>Part 5</td></tr>
+      <tr><td>Super Administrator / ICT Administrator (SUPER_ADMIN / ICT_ADMIN)</td><td>Part 6</td></tr>
+    </table>
+    <h3>Sign-in and navigation</h3>
+    <div class="steps"><ol>
+      <li>The user opens the system's official address, where the "Sign in to UEC Transport" page is displayed in the University's identity.</li>
+      <li>The email address and password are entered, then "Sign in" is selected. Fields marked (<span class="req">*</span>) are mandatory.</li>
+      <li>If the message "Invalid email or password" appears, the accuracy of the entered data, the absence of extra spaces, and the use of the user's own assigned account should be verified.</li>
+      <li>Upon successful sign-in, the user is directed to the dashboard appropriate to their role, and the sidebar displays only the sections they are authorized to access.</li>
+      <li>The language is switched between Arabic and English using the language button at the top of the screen, with the interface direction changing accordingly and the choice retained automatically.</li>
+      <li>Notifications are displayed from the bell icon; the password is changed and sign-out performed from the user menu.</li>
+      <li>This guide is accessible from within the system via the "User Guide" button at the bottom of the sidebar or the guide icon at the top of the screen.</li>
+    </ol></div>
+    <figure><img src="img/01-login.png"><figcaption>Figure 1 — Sign-in page, with "Create account" for students and "User Guide" links below the form.</figcaption></figure>
+    <div class="warn"><b class="t">Security notice:</b> passwords should not be saved on shared devices, and must be changed immediately upon any suspicion of compromise.</div>
+
+    <!-- ============ Part 1: Data entry ============ -->
+    <h2 class="section track" id="track-data">Part 1: Data-Entry Track (Transport Administration) <span class="tag">Initial setup</span></h2>
+    <p><b>User:</b> the data-setup officer in Transport Administration (Transport Manager or Supervisor). <b>Objective:</b> preparing the system completely before any applications are received. Each step depends on the preceding one; proceeding to a step before its predecessor results in empty lists or prevents saving.</p>
+    <div class="flow"><span class="flabel">Complete setup flow — in mandatory order:</span>
+      <span class="fstep">1 Faculties &amp; Departments</span><span class="farrow">→</span>
+      <span class="fstep">2 Drivers</span><span class="farrow">→</span>
+      <span class="fstep">3 Buses</span><span class="farrow">→</span>
+      <span class="fstep">4 Routes &amp; Stops</span><span class="farrow">→</span>
+      <span class="fstep">5 Subscription Period</span><span class="farrow">→</span>
+      <span class="fstep">6 Fees</span><span class="farrow">→</span>
+      <span class="fstep">7 Students &amp; Employees</span><span class="farrow">→</span>
+      <span class="fstep gold">8 Accounts, then open applications</span>
+    </div>
+
+    <h3>Step 1 — Faculties and Departments</h3>
+    <div class="steps"><ol>
+      <li>From "Faculties &amp; Departments", each faculty is added with a code, official name and activation status, followed by its departments in the same manner.</li>
+      <li>Expected outcome: faculties appear immediately in the selection lists when student and employee records are entered in Step 7.</li>
+    </ol></div>
+    <figure><img src="img/05-reference.png"><figcaption>Figure 2 — Faculties and Departments screen: to be prepared before any person records.</figcaption></figure>
+
+    <h3>Step 2 — Drivers (before buses)</h3>
+    <div class="steps"><ol>
+      <li>From "Drivers", then "New driver": employee number, full name, driving-licence number, mobile number and email address are entered, and the record is activated.</li>
+      <li>Reason for precedence: the bus in the next step links to a main driver and a backup driver from this list.</li>
+    </ol></div>
+    <figure><img src="img/07-drivers.png"><figcaption>Figure 3 — Driver directory data, prior to linking drivers to buses.</figcaption></figure>
+
+    <h3>Step 3 — Buses and capacity</h3>
+    <div class="steps"><ol>
+      <li>From "Buses", then "New bus": bus number (<span class="req">*</span>), plate number, <b>capacity</b> (<span class="req">*</span>) — the actual number of passenger seats — operating status, main and backup drivers, and GPS device identifier where available, are entered.</li>
+      <li>It is verified that the bus appears in Active status; deactivated buses do not appear in trip scheduling.</li>
+    </ol></div>
+    <figure><img src="img/06-buses.png"><figcaption>Figure 4 — Buses with their capacities, statuses, and main/backup drivers.</figcaption></figure>
+    <div class="warn"><b class="t">Notice:</b> the entered capacity governs the number of seats available for allocation. Understating it creates unjustified waiting lists; overstating it permits exceeding true capacity.</div>
+
+    <h3>Step 4 — Routes and stops</h3>
+    <div class="steps"><ol>
+      <li>From "Routes", then "New route": route code (<span class="req">*</span>), name, description, origin, destination, arrival time, duration in minutes, and direction of travel.</li>
+      <li>"Stops" are added in the order in which the bus passes them: name, address, coordinates, sequence number, and expected pickup time.</li>
+      <li>The route is activated; its stops subsequently appear as pickup-point options in student applications.</li>
+    </ol></div>
+    <figure><img src="img/08-routes.png"><figcaption>Figure 5 — Routes list and attributes, with access to each route's stops.</figcaption></figure>
+    <div class="note"><b class="t">Organizational note:</b> morning and return services should preferably be defined as two separate routes with opposite directions and stops ordered accordingly.</div>
+
+    <h3>Step 5 — Subscription period</h3>
+    <div class="steps"><ol>
+      <li>From "Subscription Periods": the period name and start/end dates (end after start) are entered and the period is activated.</li>
+      <li>Outcome: the period appears to students as the first option in their applications. Overlapping active periods should not be activated without announced justification.</li>
+    </ol></div>
+    <figure><img src="img/11-periods.png"><figcaption>Figure 6 — Subscription periods, within each of which applications and fees fall.</figcaption></figure>
+
+    <h3>Step 6 — Route fees (before opening applications)</h3>
+    <div class="steps"><ol>
+      <li>From "Fees": an official amount is set for each route within the active period, as one updatable record (route × period).</li>
+      <li>Effect: the fee is displayed to the student at application, Accounting compares amounts against it at confirmation, and its value is recorded on the subscription at approval — subsequent amendments therefore do not affect existing subscriptions.</li>
+    </ol></div>
+    <figure><img src="img/12-fees.png"><figcaption>Figure 7 — Official subscription fees by route and period.</figcaption></figure>
+
+    <h3>Step 7 — Students and employees</h3>
+    <div class="steps"><ol>
+      <li>Individual entry: "Students" → "New student" (student number, name, faculty, mobile, email) and "Employees" → "New employee" (employee number, name, department, email, transport eligibility).</li>
+      <li>Or bulk import: "Import" → download and complete the template → "Preview" to correct errors → "Commit valid rows".</li>
+    </ol></div>
+    <figure><img src="img/09-students.png"><figcaption>Figure 8 — Students list; their records are the reference for subscription applications.</figcaption></figure>
+    <figure><img src="img/10-employees.png"><figcaption>Figure 9 — Employees list with the transport-eligibility flag.</figcaption></figure>
+    <figure><img src="img/20-import.png"><figcaption>Figure 10 — Bulk import with preview and commit stages.</figcaption></figure>
+    <div class="warn"><b class="t">Notice:</b> imported records are directory profiles without login accounts; the student creates an account with the same email and it links automatically, or the administrator creates the account (next step).</div>
+
+    <h3>Step 8 — Accounts and opening applications</h3>
+    <div class="steps"><ol>
+      <li>User accounts and roles are created (detailed in Part 6), noting that students may create their own accounts.</li>
+      <li>Once Steps 1–7 are complete, student application lists are complete, and application submission for the active period may be announced.</li>
+    </ol></div>
+    <div class="danger"><b class="t">Most common go-live mistakes:</b> opening applications before routes, period or fees — students then see empty lists. The reference in every case is this Part's flow diagram.</div>
+
+    <h3>Ongoing follow-up duties of the transport officer</h3>
+    <div class="steps"><ol>
+      <li><b>Application review:</b> from "Applications", statuses/periods/routes are filtered and the decision is taken (approval creating a "Pending Payment" subscription, rejection with written reason, or waiting-list referral), and the student is notified.</li>
+      <li><b>Trip scheduling:</b> from "Trips" → "Schedule trip", so drivers receive their daily trips (detailed in Part 5).</li>
+      <li><b>Subscription and allocation management:</b> seat and waiting-list follow-up, QR issuance, and running allocation when a seat frees (detailed under "allocation" in the student track).</li>
+    </ol></div>
+    <figure><img src="img/13-applications.png"><figcaption>Figure 11 — Applications queue for review by Transport Administration.</figcaption></figure>
+    <figure><img src="img/16-trips.png"><figcaption>Figure 12 — Daily trip scheduling and monitoring screen.</figcaption></figure>
+
+    <!-- ============ Part 2: Student ============ -->
+    <h2 class="section track" id="track-student">Part 2: Student Track <span class="tag">From registration to boarding</span></h2>
+    <p><b>User:</b> the student. <b>Objective:</b> obtaining an active subscription and boarding code, then boarding the bus and tracking it. <b>Prerequisites:</b> a university email address, a student number, and a faculty recorded by Transport Administration. Procedures are followed in exactly this sequence:</p>
+    <div class="flow"><span class="flabel">The student's journey from first step to boarding:</span>
+      <span class="fstep">1 Create account</span><span class="farrow">→</span>
+      <span class="fstep">2 Sign in</span><span class="farrow">→</span>
+      <span class="fstep">3 Choose period, route &amp; stop</span><span class="farrow">→</span>
+      <span class="fstep">4 Submit application</span><span class="farrow">→</span>
+      <span class="fstep">5 Transport review</span><span class="farrow">→</span>
+      <span class="fstep">6 Payment &amp; Accounting confirmation</span><span class="farrow">→</span>
+      <span class="fstep">7 Seat or waiting list</span><span class="farrow">→</span>
+      <span class="fstep gold">8 QR &amp; boarding</span>
+    </div>
+
+    <h3>Step 1 — Account creation (once)</h3>
+    <div class="steps"><ol>
+      <li>From the sign-in page, "New student? Create account" is selected.</li>
+      <li>The university email, password (10+ characters with upper/lower, digit), confirmation, full name, student number, faculty and mobile number are entered.</li>
+      <li>Upon selecting "Create account", the account and linked profile are created and sign-in occurs automatically — proceeding directly to the next step without a separate sign-in.</li>
+    </ol></div>
+    <figure><img src="img/02-register.png"><figcaption>Figure 13 — Student account-creation form.</figcaption></figure>
+    <div class="note"><b class="t">If an email-conflict message appears:</b> the cause is usually an imported profile with the same email; sign in with the previously created account or refer to Transport Administration to link the profile.</div>
+
+    <h3>Step 2 — Sign-in and first dashboard</h3>
+    <div class="steps"><ol>
+      <li>On each subsequent visit the student signs in with the same credentials and reaches their dashboard — the center for profile, subscription status and latest application.</li>
+      <li>The absence of a subscription or code on the first visit is entirely normal; they appear only after approval, payment and allocation (Steps 4–5).</li>
+    </ol></div>
+    <figure><img src="img/21-student-dashboard.png"><figcaption>Figure 14 — Student dashboard: profile, subscription status, latest application and digital card.</figcaption></figure>
+
+    <h3>Step 3 — Choosing period, route and pickup stop, then applying</h3>
+    <div class="steps"><ol>
+      <li>The student selects "New application" to open the application form.</li>
+      <li>The <b>subscription period</b> (<span class="req">*</span>) is specified, then the <b>route</b> (<span class="req">*</span>) suitable to their residence, then the <b>pickup point</b> (<span class="req">*</span>) — the stop at which they will meet the bus daily — or a custom pickup location is requested with location and address.</li>
+      <li>The <b>official subscription fee</b> displayed for the selected route and period is verified before submission, and the mobile number and any relevant notes are entered.</li>
+      <li>"Submit application" is selected; the application moves to "Under transport review" and appears in the dashboard and, according to status, in "My Subscriptions".</li>
+    </ol></div>
+    <figure><img src="img/22-student-application.png"><figcaption>Figure 15 — Student application form, including period, route, pickup point and official fee.</figcaption></figure>
+    <div class="warn"><b class="t">If any list is empty</b> (no period, route or stops): Transport Administration has not yet completed the corresponding setup steps in Part 1 (Steps 4–5), which the student cannot bypass.</div>
+
+    <h3>Step 4 — Awaiting transport review, then payment</h3>
+    <div class="steps"><ol>
+      <li>The transport officer reviews the application (Part 1, follow-up duties): approval creates a "Pending Payment" subscription, rejection states a written reason, or referral to the waiting list occurs — and the student is notified of the outcome.</li>
+      <li>Upon approval, the student pays the due fee by the University's approved method (cashier or transfer per financial procedures).</li>
+      <li><b>Material notice:</b> the student does not confirm payment personally in the system; the Accounting officer confirms it after verifying receipt (Part 4). The subscription remains "Pending Payment" until confirmation.</li>
+    </ol></div>
+
+    <h3>Step 5 — Seat or waiting list</h3>
+    <div class="steps"><ol>
+      <li>Once payment is confirmed, the system attempts seat allocation: if capacity is available the subscription becomes "Active"; if the route is full it is placed on the waiting list in application-time order, and the student is notified of their position.</li>
+      <li>When a seat later frees, the student is promoted automatically from the waiting list and notified.</li>
+    </ol></div>
+    <figure><img src="img/14-subscriptions.png"><figcaption>Figure 16 — "My Subscriptions" displays each subscription's status, seat, bus and period.</figcaption></figure>
+    <figure><img src="img/15-waiting-list.png"><figcaption>Figure 17 — Waiting list and its order by route and period (administrative view).</figcaption></figure>
+
+    <h3>Step 6 — Boarding QR and retaining it</h3>
+    <div class="steps"><ol>
+      <li>After activation, the system issues the boarding code, sends it to the student, and displays it under "My QR Code".</li>
+      <li>The student retains the code image on their phone immediately upon appearance; the full code is shown exactly once at issuance, and sharing it with any person is prohibited.</li>
+      <li>The code is accepted once per direction per day (morning and evening) on a trip matching their route only.</li>
+    </ol></div>
+    <figure><img src="img/23-student-qr.png"><figcaption>Figure 18 — Student boarding-QR screen; the code appears only after approval, payment and allocation are complete.</figcaption></figure>
+
+    <h3>Step 7 — Before boarding: tracking the bus</h3>
+    <div class="steps"><ol>
+      <li>The student opens "My Bus" before pickup time to see the bus's live position on the map and the estimated arrival time (ETA) at their stop — once its driver has started the trip and enabled location sharing.</li>
+      <li>The student proceeds to the pickup stop specified in their application, keeping the code image ready on the phone.</li>
+    </ol></div>
+    <figure><img src="img/24-student-bus.png"><figcaption>Figure 19 — Live bus tracking with estimated arrival times for route stops.</figcaption></figure>
+
+    <h3>Step 8 — Actual boarding (morning and evening)</h3>
+    <div class="steps"><ol>
+      <li>Upon the bus's arrival, the student presents their code to the driver or supervisor, who scans it on the current open trip.</li>
+      <li>The result appears immediately: "Approved" completes boarding; "Denied" gives a generic reason (invalid code, wrong trip, prior use in the same direction today) — in the latter case the supervisor remedies the situation (code rotation where necessary).</li>
+      <li>The same procedure is repeated on the return trip with the opposite-direction entitlement on the same day.</li>
+    </ol></div>
+    <div class="danger"><b class="t">Common boarding errors:</b> presenting an outdated screenshot, sharing the code with a classmate, or boarding a bus of another route — all cause validation denial, remedied by documented correction through the supervisor rather than manual override.</div>
+    <div class="ok"><b class="t">End of track:</b> the subscription remains active throughout the period; daily routine thereafter consists of opening "My Bus" and presenting the code at boarding, following any updates through notifications.</div>
+
+    <!-- ============ Part 3: Employee ============ -->
+    <h2 class="section track" id="track-employee">Part 3: Employee Track <span class="tag">Daily benefit without subscription</span></h2>
+    <p><b>User:</b> the transport-eligible employee. <b>Essential distinction from the student:</b> the employee submits no subscription application and pays no subscription fee; the service rests on prior eligibility and daily boarding recorded by the supervisor at the bus.</p>
+    <div class="flow"><span class="flabel">The employee's daily journey:</span>
+      <span class="fstep">1 Sign in with assigned account</span><span class="farrow">→</span>
+      <span class="fstep">2 Verify eligibility</span><span class="farrow">→</span>
+      <span class="fstep">3 Be present at the pickup stop</span><span class="farrow">→</span>
+      <span class="fstep gold">4 Boarding recorded via scanner</span>
+    </div>
+    <div class="steps"><ol>
+      <li><b>Account and eligibility:</b> the system administrator or data-entry officer creates the employee's account (Employee role), links it to their staff profile, and specifies transport eligibility in that profile (Part 1, Step 7). The employee signs in and sees their data and eligibility status in their dashboard.</li>
+      <li><b>Before boarding:</b> the employee is present at the stop appropriate to their trip at the expected time, with their identifying data (name or employee number) ready.</li>
+      <li><b>At the bus:</b> the driver or supervisor selects their open trip in the "Scanner", switches the mode to "Employee", searches by the employee's name or number, and selects boarding of that account — recording the ride against seat occupancy.</li>
+      <li><b>Follow-up:</b> account notifications arrive via the bell icon, and the dashboard may be consulted at any time for personal data and eligibility status.</li>
+    </ol></div>
+    <figure><img src="img/30-employee-dashboard.png"><figcaption>Figure 20 — Employee dashboard, including personal data and transport eligibility.</figcaption></figure>
+    <div class="warn"><b class="t">Notices:</b> if transport eligibility does not appear in the employee's dashboard, Transport Administration is the reference for completing the profile (setting "Transport eligible"); if no seat is available on the trip, boarding is deferred to a later trip per the supervisor's decision.</div>
+
+    <!-- ============ Part 4: Accounting ============ -->
+    <h2 class="section track" id="track-accounting">Part 4: Accounting Track <span class="tag">Payment confirmation</span></h2>
+    <p><b>User:</b> the finance officer (ACCOUNTING). <b>Objective:</b> matching collected amounts to official fees and confirming receipt or rejecting what is unproven — triggering subscription activation and seat allocation.</p>
+    <div class="flow"><span class="flabel">Processing flow for each payment:</span>
+      <span class="fstep">1 Display unverified</span><span class="farrow">→</span>
+      <span class="fstep">2 Match official fee</span><span class="farrow">→</span>
+      <span class="fstep">3 Enter amount &amp; reference</span><span class="farrow">→</span>
+      <span class="fstep gold">4 Documented confirm / reject</span>
+    </div>
+    <div class="steps"><ol>
+      <li>The officer selects "Payments" and displays "Unverified" records first, with filtering by status available.</li>
+      <li>Each record is opened and the payer (student), subscription, route, <b>expected official fee</b>, and entered amount are verified.</li>
+      <li><b>Confirmation:</b> the amount actually received and the <b>receipt reference</b> (receipt/transaction number) are entered and saved; the payment becomes "Paid" and the system immediately attempts seat allocation and code issuance upon success.</li>
+      <li><b>Amount differing from the fee:</b> confirmation only with written justifying notes (exemption, reduction, partial payment), retained in the payment and audit records.</li>
+      <li><b>Rejection:</b> with a written reason where receipt is unproven or the reference invalid; the subscription is not activated.</li>
+    </ol></div>
+    <figure><img src="img/18-accounting-payments.png"><figcaption>Figure 21 — Accounting payments screen: confirm or reject with amount, reference and difference justification.</figcaption></figure>
+    <div class="danger"><b class="t">Binding financial control:</b> no payment is confirmed before its actual receipt and reference are verified, since confirmation has immediate effect (seat allocation and code issuance) that is not automatically reversible.</div>
+    <div class="note"><b class="t">Scope of access:</b> the Accounting "Students" section is read-only, for payer-identity verification, without operational editing permissions.</div>
+
+    <!-- ============ Part 5: Driver ============ -->
+    <h2 class="section track" id="track-driver">Part 5: Driver and Bus-Supervisor Track <span class="tag">Trip operation</span></h2>
+    <p><b>Users:</b> the driver (DRIVER) and bus supervisor (BUS_SUPERVISOR). <b>Operational input:</b> a trip scheduled in advance by Transport Administration (Part 1). <b>Prohibitions:</b> no boarding on an unopened trip, and no two simultaneous open trips for the same bus or driver.</p>
+    <div class="flow"><span class="flabel">Trip lifecycle within the operating day:</span>
+      <span class="fstep">1 Receive scheduled trip</span><span class="farrow">→</span>
+      <span class="fstep">2 Start boarding + share location</span><span class="farrow">→</span>
+      <span class="fstep">3 Scan student codes</span><span class="farrow">→</span>
+      <span class="fstep">4 Board employees</span><span class="farrow">→</span>
+      <span class="fstep gold">5 Depart → Arrive → Close</span>
+    </div>
+    <h3>Step 1 — Receiving today's trips and opening the trip</h3>
+    <div class="steps"><ol>
+      <li>The driver signs in and finds in the "Driver Dashboard" only today's trips assigned to them, with occupancy per trip.</li>
+      <li>At service start, "Start boarding" is selected on the current trip; it then accepts boarding, and no scan is accepted before that.</li>
+    </ol></div>
+    <figure><img src="img/25-driver-dashboard.png"><figcaption>Figure 22 — Driver dashboard: today's trips, stage actions and location sharing.</figcaption></figure>
+    <h3>Step 2 — Location sharing (GPS)</h3>
+    <div class="steps"><ol>
+      <li>"Share location" is enabled immediately upon opening the trip, granting location permission in the browser when requested.</li>
+      <li>Coordinates are transmitted periodically while the trip remains open, appearing in "Live Operations" and to students in "My Bus".</li>
+    </ol></div>
+    <h3>Step 3 — Validating student boarding</h3>
+    <div class="steps"><ol>
+      <li>"Scanner" is opened and the current open trip is verified as selected.</li>
+      <li>Each student's code is scanned with the camera or entered manually in "Boarding code", then "Validate" is selected; "Approved" or "Denied" with a generic reason appears immediately.</li>
+      <li>The "Recent scans" log is reviewed periodically to verify boarding integrity and boarded-seat counts.</li>
+    </ol></div>
+    <figure><img src="img/26-driver-scan.png"><figcaption>Figure 23 — Boarding scanner: open-trip selection, code entry and recent-scan log.</figcaption></figure>
+    <h3>Step 4 — Boarding eligible employees</h3>
+    <div class="steps"><ol>
+      <li>The scanner mode is switched to "Employee"; the employee is searched by name or employee number (at least two characters).</li>
+      <li>The eligible employee is selected, then boarding confirmed; the ride is recorded on the same trip and counted in occupancy.</li>
+    </ol></div>
+    <h3>Step 5 — Departure and trip closure</h3>
+    <div class="steps"><ol>
+      <li>After boarding is complete, "Depart" is selected; tracking continues during travel, with validation continuing under open-trip rules.</li>
+      <li>Upon arrival, "Arrive" then "Complete trip" are selected; the trip is finally closed, accepts no further scans, and location sharing stops.</li>
+      <li>In emergencies (breakdown or impossibility of execution), the trip is cancelled with a stated reason, or reassigned to an alternate bus/driver by Transport Administration without cancelling it.</li>
+    </ol></div>
+    <div class="danger"><b class="t">Core anti-fraud control:</b> a boarding code is accepted once per direction per day; any additional scan in the same direction is denied even if the code is valid, and is not manually overridden — remedy is by documented rotation from Transport Administration.</div>
+
+    <!-- ============ Part 6: Administration ============ -->
+    <h2 class="section track" id="track-admin">Part 6: Administration Track <span class="tag">Users, audit and settings</span></h2>
+    <p><b>Users:</b> the Super Administrator (SUPER_ADMIN) and ICT Administrator (ICT_ADMIN). <b>Objective:</b> managing accounts and roles, preserving record integrity, and administering runtime settings.</p>
+    <div class="steps"><ol>
+      <li><b>Users:</b> accounts are created, roles assigned, and accounts activated or deactivated from "Users" — one account per person, at least one role, and a policy-compliant password. Students creating their own accounts (Part 2) are the exception.</li>
+      <li><b>Administration dashboard:</b> system-wide indicators for monitoring (buses, active subscriptions, pending applications/payments, today's boardings).</li>
+      <li><b>Audit log:</b> review of documented actions by actor, time and type when investigating violations or complaints.</li>
+      <li><b>Settings:</b> runtime keys are adjusted from the interface, then "Save settings" is selected; treated with caution because effects are immediate.</li>
+    </ol></div>
+    <figure><img src="img/03-admin-dashboard.png"><figcaption>Figure 24 — Administration dashboard and its general indicators.</figcaption></figure>
+    <figure><img src="img/27-admin-users.png"><figcaption>Figure 25 — User-account and role administration.</figcaption></figure>
+    <figure><img src="img/28-audit.png"><figcaption>Figure 26 — Audit log for reading and review.</figcaption></figure>
+    <figure><img src="img/29-settings.png"><figcaption>Figure 27 — System runtime settings.</figcaption></figure>
+    <figure><img src="img/32-change-password.png"><figcaption>Figure 28 — Password change and strength requirements from the user menu.</figcaption></figure>
+
+    <!-- Rules -->
+    <h2 class="section" id="rules">Binding Rules of Use <span class="tag">All roles</span></h2>
+    <div class="danger"><b class="t">1 — Individual entitlement:</b> neither a seat nor a boarding code is allocated except to the holder of an active, paid subscription; no rider may be boarded outside this framework.</div>
+    <div class="danger"><b class="t">2 — Single use of the code:</b> once per direction per day; sharing is prohibited, and the code is rotated or revoked upon any suspicion of compromise.</div>
+    <div class="warn"><b class="t">3 — Precedence of setup and fees:</b> master data is completed and fees approved before applications are opened, since the fee value is recorded on the subscription at approval.</div>
+    <div class="warn"><b class="t">4 — One open trip:</b> the correct trip is opened before any validation, and closed or cancelled trips accept no boarding.</div>
+    <div class="note"><b class="t">5 — Tracking accuracy:</b> location sharing is enabled from trip start and stopped at completion.</div>
+    <div class="ok"><b class="t">6 — Complete documentation:</b> payments, scans and applications are recorded in the audit log, and corrections are made within the system to preserve financial and operational integrity.</div>
+
+    <!-- Troubleshooting -->
+    <h2 class="section" id="trouble">Troubleshooting Common Problems <span class="tag">By role</span></h2>
+    <table>
+      <tr><th style="width:16%">Role</th><th style="width:24%">Problem</th><th style="width:26%">Probable cause</th><th>Recommended action</th></tr>
+      <tr><td>All</td><td>"Invalid email or password"</td><td>Incorrect data or inactive account</td><td>Verify the data and absence of extra spaces; refer to Administration if it persists.</td></tr>
+      <tr><td>All</td><td>Temporary account lockout</td><td>Repeated failed attempts</td><td>Wait, or request an account reset from Administration.</td></tr>
+      <tr><td>Student</td><td>Empty lists in the application</td><td>Period/route/stops not yet prepared</td><td>Notify Transport Administration to complete Part 1 (Steps 4–5).</td></tr>
+      <tr><td>Student</td><td>No boarding code displayed</td><td>Subscription not yet active</td><td>Follow the sequence: application → review → payment → allocation.</td></tr>
+      <tr><td>Student / Driver</td><td>Scan denied: "wrong trip"</td><td>Scan on a non-matching trip/route</td><td>Open the correct current trip and rescan.</td></tr>
+      <tr><td>Student / Driver</td><td>Scan denied: "already used"</td><td>Prior scan in the same direction today</td><td>Deliberate anti-fraud behavior; supervisor remedies by documented rotation.</td></tr>
+      <tr><td>Student / Supervisor</td><td>Bus not appearing in tracking</td><td>Sharing not enabled, or trip not open</td><td>The driver enables sharing on an open trip.</td></tr>
+      <tr><td>Employee</td><td>Eligibility not displayed</td><td>Eligibility data incomplete</td><td>Refer to Transport Administration to complete the employee profile.</td></tr>
+      <tr><td>Accounting</td><td>Amount differs from the fee</td><td>Exemption, reduction or partial payment</td><td>Confirm only with written justifying notes.</td></tr>
+      <tr><td>Data entry</td><td>Route full; long waiting lists</td><td>Insufficient linked bus capacity</td><td>Add a bus or capacity; run allocation when a seat frees.</td></tr>
+      <tr><td>All</td><td>Access denied (403)</td><td>Insufficient permission for the current role</td><td>Use the authorized account or request a role amendment.</td></tr>
+      <tr><td>Driver</td><td>Scanner camera unavailable</td><td>Permission or connection conditions</td><td>Grant browser permission or enter the code manually.</td></tr>
+    </table>
+
+    <!-- Checklist -->
+    <h2 class="section" id="checklist">Pre-Go-Live Verification Checklist <span class="tag">Pre-Go-Live</span></h2>
+    <ul class="check">
+      <li>Faculties, departments, drivers and buses with correct capacities completed (Part 1: Steps 1–3).</li>
+      <li>Routes approved with ordered stops, coordinates and pickup times (Part 1: Step 4).</li>
+      <li>Subscription period activated and fees set for every route within it (Part 1: Steps 5–6).</li>
+      <li>Students and employees imported or entered, with emails matching their accounts (Part 1: Step 7).</li>
+      <li>Role accounts created and tested (Part 1: Step 8; Part 6).</li>
+      <li>A complete student journey verified: registration → application → review → payment → allocation → code → trip → scan → closure (Part 2).</li>
+      <li>An eligible employee's boarding via scanner verified, with eligibility shown in their dashboard (Part 3).</li>
+      <li>Location visibility verified in "Live Operations" and in a student's "My Bus" (Part 5).</li>
+      <li>Daily-boarding and payments reports downloaded and reviewed (Part 4 and live operations).</li>
+      <li>System email configured to deliver approval, payment and code notifications; this guide (PDF) distributed to concerned personnel.</li>
+    </ul>
+    <div class="ok"><b class="t">Conclusion:</b> formal operation commences upon completion of the above checklist, with daily work proceeding according to each track's sequence in this guide and applications, payments and trips followed continuously by the competent authorities.</div>
+
+    <!-- Appendix -->
+    <h2 class="section" id="appendix">Appendix: Approved Terminology and Support <span class="tag">Quick reference</span></h2>
+    <table>
+      <tr><th style="width:30%">Term</th><th>Meaning as used in this guide</th></tr>
+      <tr><td>Subscription period</td><td>The time range within which applications are submitted and subscriptions and fees are in force.</td></tr>
+      <tr><td>Route assignment</td><td>The linking of a bus and driver to a route and period for seat allocation thereon.</td></tr>
+      <tr><td>Boarding QR</td><td>A unique electronic code issued to the holder of an active subscription to validate boarding.</td></tr>
+      <tr><td>Waiting list</td><td>A time-ordered list into which subscriptions are placed when a route's capacity is full.</td></tr>
+      <tr><td>Load factor (Utilization)</td><td>The ratio of occupied seats to seats offered on a route or trip.</td></tr>
+      <tr><td>Audit</td><td>The documented record of actions performed in the system, with actor and time.</td></tr>
+    </table>
+    <p>Where technical assistance is required, the user should contact the Transport Administration as the service operator, or the system administration in matters concerning accounts, roles and settings, quoting the application or trip number and the time at which the problem occurred to expedite handling.</p>
+
+  </div>
+
+  <div class="foot">
+    <img src="img/uec-footer-logo.webp" alt="University of East Capital"><br>
+    University of East Capital · University Transportation Management System (UTMS) · User Guide — Version 3.0 (December 2026)
+  </div>
+</div>
+</body>
+</html>

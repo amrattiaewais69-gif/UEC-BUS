@@ -1,0 +1,65 @@
+# CI — build & test both apps; nothing deploys on red.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    name: Backend (mvn verify)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+
+      # Zonky embedded PostgreSQL starts inside the JVM — no services needed.
+      - name: Build, run all tests, package
+        run: mvn -B verify
+
+  frontend:
+    name: Frontend (typecheck + build)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      # Informational: the 12 known high/moderate findings (Oct 2026) all require
+      # breaking major upgrades (tailwind 3->4, vite 5->8, react-router 6->7)
+      # with no semver-compatible fix, and none is reachable in the shipped
+      # static bundle: 11 are build-time devDependencies (file-watching/CSS
+      # parsing during local dev only) and the react-router one needs SSR
+      # hydration, which this pure-CSR SPA never does (no StaticRouter /
+      # deserializeErrors anywhere in src). Tracked as a Phase 5 upgrade task
+      # in ROADMAP.md; a *critical* finding should promote this back to a gate.
+      - name: Dependency audit (informational, see note)
+        continue-on-error: true
+        run: npm audit --audit-level=high
+
+      # package.json "build" = tsc typecheck + vite build
+      - name: Typecheck + production build
+        run: npm run build
